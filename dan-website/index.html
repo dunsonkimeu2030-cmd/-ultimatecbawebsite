@@ -1,0 +1,4066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-doc-title">Ivoleni Primary &amp; Junior School — ULTIMATE CBA Merit &amp; Report Card System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f4f7fb;
+      color: #0f172a;
+    }
+
+    /* Custom Scrollbar for wide grade tables */
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    /* Remove number input arrows for cleaner marks entry */
+    input[type='number']::-webkit-inner-spin-button,
+    input[type='number']::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type='number'] {
+      -moz-appearance: textfield;
+    }
+
+    /* Animated Kenyan National Flag Blowing & Swinging Freely in the Wind */
+    @keyframes kenyaFlagSwing {
+      0%, 100% {
+        transform: perspective(260px) rotateY(-12deg) rotateZ(-1.5deg) skewY(1.2deg);
+      }
+      25% {
+        transform: perspective(260px) rotateY(10deg) rotateZ(1deg) skewY(-1.5deg);
+      }
+      50% {
+        transform: perspective(260px) rotateY(-16deg) rotateZ(-2deg) skewY(2deg);
+      }
+      75% {
+        transform: perspective(260px) rotateY(14deg) rotateZ(1.5deg) skewY(-1deg);
+      }
+    }
+
+    @keyframes kenyaFlagRipple {
+      0%, 100% {
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35)) brightness(1);
+      }
+      50% {
+        filter: drop-shadow(2px 6px 9px rgba(0, 0, 0, 0.48)) brightness(1.06);
+      }
+    }
+
+    .kenya-flag-wind {
+      transform-origin: left center;
+      animation: kenyaFlagSwing 3.4s ease-in-out infinite, kenyaFlagRipple 2.2s ease-in-out infinite;
+      will-change: transform, filter;
+    }
+
+    /* Print Styling for Official Merit Lists and Report Cards */
+    @page {
+      size: A4 portrait;
+      margin: 6mm;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      main {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      #grade-workspace-view,
+      #panel-reports,
+      #panel-merit {
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      .print-container {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      #report-cards-container {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+      }
+      /* Report Card fills the whole portrait page completely */
+      body.print-portrait .report-card-sheet {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        border: 2px solid #0f172a !important;
+        border-radius: 12px !important;
+        padding: 14px 18px !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 283mm !important;
+        min-height: 283mm !important;
+        max-height: 283mm !important;
+        overflow: hidden !important;
+        box-shadow: none !important;
+        box-sizing: border-box !important;
+        font-size: 11.5px !important;
+        line-height: 1.3 !important;
+      }
+      /* Report Card adapted for Landscape mode when selected */
+      body.print-landscape .report-card-sheet {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        border: 2px solid #0f172a !important;
+        border-radius: 12px !important;
+        padding: 10px 14px !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 196mm !important;
+        min-height: 196mm !important;
+        max-height: 196mm !important;
+        overflow: hidden !important;
+        box-shadow: none !important;
+        box-sizing: border-box !important;
+        font-size: 10.5px !important;
+        line-height: 1.2 !important;
+      }
+      .report-card-sheet:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+      .report-card-sheet .rc-header {
+        padding-bottom: 8px !important;
+        gap: 10px !important;
+        flex-shrink: 0 !important;
+      }
+      .report-card-sheet .rc-logo {
+        width: 50px !important;
+        height: 50px !important;
+      }
+      .report-card-sheet .rc-school-name {
+        font-size: 18px !important;
+        line-height: 1.15 !important;
+      }
+      .report-card-sheet .rc-biodata {
+        margin-top: 8px !important;
+        margin-bottom: 8px !important;
+        padding: 9px 12px !important;
+        gap: 8px 12px !important;
+        font-size: 11.5px !important;
+        flex-shrink: 0 !important;
+      }
+      .report-card-sheet .rc-table-wrap {
+        flex: 1 1 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      .report-card-sheet .rc-table {
+        height: 100% !important;
+      }
+      .report-card-sheet .rc-table th {
+        padding: 5px 8px !important;
+        font-size: 10.5px !important;
+      }
+      .report-card-sheet .rc-table td {
+        padding: 5px 8px !important;
+        font-size: 11px !important;
+      }
+      body.print-landscape .report-card-sheet .rc-table th,
+      body.print-landscape .report-card-sheet .rc-table td {
+        padding: 2.5px 6px !important;
+        font-size: 9.5px !important;
+      }
+      .report-card-sheet .rc-rubric-key {
+        margin-top: 8px !important;
+        padding: 7px 10px !important;
+        font-size: 9.5px !important;
+        line-height: 1.25 !important;
+        flex-shrink: 0 !important;
+      }
+      .report-card-sheet .rc-remarks-grid {
+        margin-top: 8px !important;
+        gap: 10px !important;
+        font-size: 10.5px !important;
+        flex-shrink: 0 !important;
+      }
+      .report-card-sheet .rc-remark-box {
+        padding: 8px 12px !important;
+      }
+      .report-card-sheet .rc-remark-text {
+        min-height: 26px !important;
+      }
+      .report-card-sheet .rc-sign-line {
+        padding-top: 12px !important;
+      }
+      body.print-landscape .report-card-sheet .rc-remark-text {
+        min-height: 16px !important;
+      }
+      body.print-landscape .report-card-sheet .rc-sign-line {
+        padding-top: 6px !important;
+      }
+      table {
+        font-size: 11px !important;
+      }
+      th, td {
+        padding: 5px 6px !important;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+  <style id="dynamic-page-orientation-style"></style>
+</head>
+<body class="min-h-screen flex flex-col print-portrait">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- Top Navigation & Session Bar -->
+  <header class="no-print bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white shadow-lg sticky top-0 z-40 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+        
+        <!-- Top-Left Animated Kenyan National Flag & Editable Institution Name -->
+        <div class="flex items-center gap-3.5">
+          <!-- Waving Kenyan National Flag on Flagpole -->
+          <div class="flex items-start shrink-0 select-none" title="Republic of Kenya — ULTIMATE CBA Curriculum">
+            <div class="w-1.5 h-13 rounded-full bg-gradient-to-b from-amber-200 via-amber-400 to-amber-700 shadow-md border border-amber-300/60"></div>
+            <div class="kenya-flag-wind -ml-0.5 mt-0.5">
+              <svg viewBox="0 0 90 60" class="w-14 h-9 sm:w-16 sm:h-10 rounded-r-md overflow-hidden border border-white/25" aria-label="Kenyan National Flag">
+                <!-- Black Top Stripe -->
+                <rect x="0" y="0" width="90" height="18" fill="#000000" />
+                <!-- White Fimbriation -->
+                <rect x="0" y="18" width="90" height="3" fill="#ffffff" />
+                <!-- Red Middle Stripe -->
+                <rect x="0" y="21" width="90" height="18" fill="#bb0000" />
+                <!-- White Fimbriation -->
+                <rect x="0" y="39" width="90" height="3" fill="#ffffff" />
+                <!-- Green Bottom Stripe -->
+                <rect x="0" y="42" width="90" height="18" fill="#006600" />
+
+                <!-- Crossed White Maasai Spears -->
+                <g stroke="#ffffff" stroke-width="2.1" stroke-linecap="round">
+                  <line x1="33" y1="8" x2="57" y2="52" />
+                  <line x1="57" y1="8" x2="33" y2="52" />
+                </g>
+                <!-- Spear Tips -->
+                <polygon points="32,6 35.5,11 31.5,12.5" fill="#ffffff" />
+                <polygon points="58,6 54.5,11 58.5,12.5" fill="#ffffff" />
+
+                <!-- Traditional Maasai Warrior Shield -->
+                <ellipse cx="45" cy="30" rx="8.5" ry="16" fill="#bb0000" stroke="#ffffff" stroke-width="1.3" />
+                <!-- Shield Black Inner Curves -->
+                <path d="M 41 16 C 37.5 23, 37.5 37, 41 44 C 42.6 38, 42.6 22, 41 16 Z" fill="#000000" />
+                <path d="M 49 16 C 52.5 23, 52.5 37, 49 44 C 47.4 38, 47.4 22, 49 16 Z" fill="#000000" />
+                <!-- Central White Shield Axis & Boss -->
+                <line x1="45" y1="14.5" x2="45" y2="45.5" stroke="#ffffff" stroke-width="1.4" />
+                <ellipse cx="45" cy="30" rx="2.1" ry="3.2" fill="#ffffff" />
+
+                <!-- Subtle Wind Wave Shading Overlay -->
+                <defs>
+                  <linearGradient id="kenyaWindSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#000000" stop-opacity="0.16" />
+                    <stop offset="28%" stop-color="#ffffff" stop-opacity="0.18" />
+                    <stop offset="58%" stop-color="#000000" stop-opacity="0.14" />
+                    <stop offset="85%" stop-color="#ffffff" stop-opacity="0.16" />
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0.12" />
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="90" height="60" fill="url(#kenyaWindSheen)" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 id="header-school-name" class="text-base sm:text-xl font-extrabold tracking-tight leading-tight truncate">
+                IVOLENI PRIMARY &amp; JUNIOR SCHOOL
+              </h1>
+              <button onclick="openSchoolNameModal()"
+                class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-amber-400 hover:text-slate-950 text-amber-300 text-[11px] font-extrabold flex items-center gap-1 transition cursor-pointer shrink-0"
+                title="Edit Institution Name">
+                <i class="fa-solid fa-pen text-[10px]"></i>
+                <span>Edit Institution</span>
+              </button>
+            </div>
+            <p class="text-xs text-blue-200 font-medium">
+              ULTIMATE CBA Curriculum Portal • Merit List &amp; Report Card Generator
+            </p>
+          </div>
+        </div>
+
+        <!-- Global Academic Year (2026 - 2040), Term & Exam Port -->
+        <div class="flex flex-wrap items-center gap-2 bg-white/10 backdrop-blur-md p-2 rounded-2xl border border-white/15">
+          <div class="flex flex-col">
+            <label for="year-select" class="text-[10px] font-semibold uppercase tracking-wider text-amber-300 px-1">
+              Academic Year
+            </label>
+            <select id="year-select" onchange="handleSessionChange()"
+              class="bg-slate-800 text-white text-sm font-bold rounded-xl px-3 py-1.5 border border-slate-600 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer">
+              <!-- Populated dynamically from 2026 to 2040 -->
+            </select>
+          </div>
+
+          <div class="flex flex-col">
+            <label for="term-select" class="text-[10px] font-semibold uppercase tracking-wider text-sky-300 px-1">
+              School Term
+            </label>
+            <select id="term-select" onchange="handleSessionChange()"
+              class="bg-slate-800 text-white text-sm font-bold rounded-xl px-3 py-1.5 border border-slate-600 focus:outline-none focus:ring-2 focus:ring-sky-400 cursor-pointer">
+              <option value="Term 1">Term 1</option>
+              <option value="Term 2">Term 2</option>
+              <option value="Term 3">Term 3</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col">
+            <label for="exam-select" class="text-[10px] font-semibold uppercase tracking-wider text-emerald-300 px-1">
+              Assessment
+            </label>
+            <select id="exam-select" onchange="handleSessionChange()"
+              class="bg-slate-800 text-white text-sm font-bold rounded-xl px-3 py-1.5 border border-slate-600 focus:outline-none focus:ring-2 focus:ring-emerald-400 cursor-pointer">
+              <option value="Opener Assessment">Opener</option>
+              <option value="Mid-Term Assessment">Mid-Term</option>
+              <option value="End-Term Assessment" selected>End-Term</option>
+            </select>
+          </div>
+
+          <!-- Home / Hubs Button -->
+          <button onclick="navigateToHubHome()"
+            class="ml-auto sm:ml-1 px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-2 transition shadow cursor-pointer">
+            <i class="fa-solid fa-grid-2"></i>
+            <span>All Hubs</span>
+          </button>
+
+          <!-- Edit CBA Scoring Rubric Button -->
+          <button onclick="openRubricModal()"
+            class="px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition border border-white/25 cursor-pointer"
+            title="Customize CBA Score Bands, Points & Descriptors">
+            <i class="fa-solid fa-sliders text-amber-300"></i>
+            <span>Edit CBA Rubric</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: SCHOOL HUBS LANDING PORTAL (PRIMARY & JUNIOR SCHOOL HUBS)   -->
+    <!-- =================================================================== -->
+    <section id="hub-home-view" class="space-y-8">
+      
+      <!-- Welcome Banner & Quick Guide -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Active Session: <span id="banner-session-label">2026 • Term 1 • End-Term Assessment</span></span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            Select an ULTIMATE CBA School Hub &amp; Grade Portal
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Click any grade portal below under <strong>Primary School Hub</strong> (Lower Primary Grades 1–3 or Upper Primary Grades 4–6) or <strong>Junior School Hub</strong> (Grades 7–9) to enter marks, auto-calculate 8-level ULTIMATE CBA points (EE1 to BE2), generate Merit Lists with performance analysis, and print full-page single-sheet Report Cards.
+          </p>
+        </div>
+
+        <!-- Quick Backup / Restore Controls -->
+        <div class="flex flex-wrap sm:flex-nowrap gap-2.5 shrink-0">
+          <button onclick="exportAllBackup()"
+            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm flex items-center gap-2 transition border border-slate-300 cursor-pointer">
+            <i class="fa-solid fa-download text-blue-600"></i>
+            <span>Backup Data</span>
+          </button>
+          <label class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm flex items-center gap-2 transition border border-slate-300 cursor-pointer">
+            <i class="fa-solid fa-upload text-emerald-600"></i>
+            <span>Restore Data</span>
+            <input type="file" accept=".json" onchange="importAllBackup(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- TWO DISTINCT SCHOOL HUBS GRID -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- HUB A: PRIMARY SCHOOL HUB (7 cols on lg) -->
+        <div class="lg:col-span-7 bg-white rounded-3xl shadow-sm border-2 border-emerald-200 overflow-hidden flex flex-col">
+          <div role="button" tabindex="0" class="bg-gradient-to-r from-emerald-700 to-teal-700 px-6 py-5 text-white flex items-center justify-between cursor-pointer hover:brightness-105 transition" onclick="openGradePortal('G1')">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-children"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-200">Hub 01 • ULTIMATE CBA</span>
+                <h3 class="text-xl sm:text-2xl font-extrabold">PRIMARY SECTION HUB</h3>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-bold">
+              <span>Grades 1 – 6</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </span>
+          </div>
+
+          <div class="p-6 space-y-6 flex-1">
+            <!-- Sub-Portal 1: Lower Primary (Grade 1 to 3) -->
+            <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-5">
+              <div role="button" tabindex="0" onclick="openGradePortal('G1')" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 cursor-pointer group">
+                <div>
+                  <h4 class="text-base sm:text-lg font-extrabold text-emerald-950 group-hover:text-emerald-700 flex items-center gap-2 transition">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <span>Lower Primary Section (Grades 1 – 3)</span>
+                    <i class="fa-solid fa-chevron-right text-xs opacity-60 group-hover:translate-x-0.5 transition"></i>
+                  </h4>
+                  <p class="text-xs text-emerald-800 mt-0.5">
+                    6 Learning Areas: English, Kiswahili, Mathematics, Environmental, CRE/IRE, Creative Activities
+                  </p>
+                </div>
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg self-start">
+                  Foundational
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button type="button" onclick="openGradePortal('G1')"
+                  class="group bg-white hover:bg-emerald-600 border-2 border-emerald-200 hover:border-emerald-600 rounded-2xl p-4 text-left transition-all shadow-sm hover:shadow-md cursor-pointer">
+                  <div class="flex items-center justify-between">
+                    <span class="text-lg font-extrabold text-slate-900 group-hover:text-white">Grade 1</span>
+                    <i class="fa-solid fa-arrow-right text-emerald-600 group-hover:text-white group-hover:translate-x-1 transition"></i>
+                  </div>
+                  <p class="text-xs text-slate-500 group-hover:text-emerald-100 mt-1" id="count-G1">0 Learners</p>
+                </button>
+
+                <button type="button" onclick="openGradePortal('G2')"
+                  class="group bg-white hover:bg-emerald-600 border-2 border-emerald-200 hover:border-emerald-600 rounded-2xl p-4 text-left transition-all shadow-sm hover:shadow-md cursor-pointer">
+                  <div class="flex items-center justify-between">
+                    <span class="text-lg font-extrabold text-slate-900 group-hover:text-white">Grade 2</span>
+                    <i class="fa-solid fa-arrow-right text-emerald-600 group-hover:text-white group-hover:translate-x-1 transition"></i>
+                  </div>
+                  <p class="text-xs text-slate-500 group-hover:text-emerald-100 mt-1" id="count-G2">0 Learners</p>
+                </button>
+
+                <button type="button" onclick="openGradePortal('G3')"
+                  class="group bg-white hover:bg-emerald-600 border-2 border-emerald-200 hover:border-emerald-600 rounded-2xl p-4 text-left transition-all shadow-sm hover:shadow-md cursor-pointer">
+                  <div class="flex items-center justify-between">
+                    <span class="text-lg font-extrabold text-slate-900 group-hover:text-white">Grade 3</span>
+                    <i class="fa-solid fa-arrow-right text-emerald-600 group-hover:text-white group-hover:translate-x-1 transition"></i>
+                  </div>
+                  <p class="text-xs text-slate-500 group-hover:text-emerald-100 mt-1" id="count-G3">0 Learners</p>
+                </button>
+              </div>
+            </div>
+
+            <!-- Sub-Portal 2: Upper Primary (Grade 4 to 6) -->
+            <div class="rounded-2xl bg-sky-50/70 border border-sky-200 p-5">
+              <div role="button" tabindex="0" onclick="openGradePortal('G4')" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 cursor-pointer group">
+                <div>
+                  <h4 class="text-base sm:text-lg font-extrabold text-sky-950 group-hover:text-sky-700 flex items-center gap-2 transition">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span>
+                    <span>Upper Primary Section (Grades 4 – 6)</span>
+                    <i class="fa-solid fa-chevron-right text-xs opacity-60 group-hover:translate-x-0.5 transition"></i>
+                  </h4>
+                  <p class="text-xs text-sky-800 mt-0.5">
+                    8 Learning Areas: English, Kiswahili, Math, Science &amp; Tech, Agriculture, Social Studies, CRE/IRE, Creative Arts
+                  </p>
+                </div>
+                <span class="text-xs font-bold text-sky-700 bg-sky-100 px-2.5 py-1 rounded-lg self-start">
+                  Middle School Prep
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button type="button" onclick="openGradePortal('G4')"
+                  class="group bg-white hover:bg-sky-600 border-2 border-sky-200 hover:border-sky-600 rounded-2xl p-4 text-left transition-all shadow-sm hover:shadow-md cursor-pointer">
+                  <div class="flex items-center justify-between">
+                    <span class="text-lg font-extrabold text-slate-900 group-hover:text-white">Grade 4</span>
+                    <i class="fa-solid fa-arrow-right text-sky-600 group-hover:text-white group-hover:translate-x-1 transition"></i>
+                  </div>
+                  <p class="text-xs text-slate-500 group-hover:text-sky-100 mt-1" id="count-G4">0 Learners</p>
+                </button>
+
+                <button type="button" onclick="openGradePortal('G5')"
+                  class="group bg-white hover:bg-sky-600 border-2 border-sky-200 hover:border-sky-600 rounded-2xl p-4 text-left transition-all shadow-sm hover:shadow-md cursor-pointer">
+                  <div class="flex items-center justify-between">
+                    <span class="text-lg font-extrabold text-slate-900 group-hover:text-white">Grade 5</span>
+                    <i class="fa-solid fa-arrow-right text-sky-600 group-hover:text-white group-hover:translate-x-1 transition"></i>
+                  </div>
+                  <p class="text-xs text-slate-500 group-hover:text-sky-100 mt-1" id="count-G5">0 Learners</p>
+                </button>
+
+                <button type="button" onclick="openGradePortal('G6')"
+                  class="group bg-white hover:bg-sky-600 border-2 border-sky-200 hover:border-sky-600 rounded-2xl p-4 text-left transition-all shadow-sm hover:shadow-md cursor-pointer">
+                  <div class="flex items-center justify-between">
+                    <span class="text-lg font-extrabold text-slate-900 group-hover:text-white">Grade 6</span>
+                    <i class="fa-solid fa-arrow-right text-sky-600 group-hover:text-white group-hover:translate-x-1 transition"></i>
+                  </div>
+                  <p class="text-xs text-slate-500 group-hover:text-sky-100 mt-1" id="count-G6">0 Learners</p>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HUB B: JUNIOR SCHOOL HUB (5 cols on lg) -->
+        <div class="lg:col-span-5 bg-white rounded-3xl shadow-sm border-2 border-indigo-200 overflow-hidden flex flex-col">
+          <div role="button" tabindex="0" onclick="openGradePortal('G7')" class="bg-gradient-to-r from-indigo-800 to-purple-800 px-6 py-5 text-white flex items-center justify-between cursor-pointer hover:brightness-105 transition">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-user-graduate"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-indigo-200">Hub 02 • ULTIMATE CBA</span>
+                <h3 class="text-xl sm:text-2xl font-extrabold">JUNIOR SCHOOL HUB</h3>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-bold">
+              <span>Grades 7 – 9</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+            <div class="rounded-2xl bg-indigo-50/70 border border-indigo-200 p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div role="button" tabindex="0" onclick="openGradePortal('G7')" class="flex items-center justify-between gap-2 mb-3 cursor-pointer group">
+                  <h4 class="text-base sm:text-lg font-extrabold text-indigo-950 group-hover:text-indigo-700 flex items-center gap-2 transition">
+                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+                    <span>Junior Secondary (Grades 7 – 9)</span>
+                    <i class="fa-solid fa-chevron-right text-xs opacity-60 group-hover:translate-x-0.5 transition"></i>
+                  </h4>
+                  <span class="text-xs font-bold text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-lg">
+                    JSS Portal
+                  </span>
+                </div>
+                <p class="text-xs text-indigo-900 mb-5 leading-relaxed">
+                  9 Learning Areas: English, Kiswahili, Mathematics, Integrated Science, Agriculture &amp; Nutrition, Social Studies, Pre-Technical Studies, CRE/IRE, Creative Arts &amp; Sports.
+                </p>
+              </div>
+
+              <div class="space-y-3">
+                <button type="button" onclick="openGradePortal('G7')"
+                  class="w-full group bg-white hover:bg-indigo-600 border-2 border-indigo-200 hover:border-indigo-600 rounded-2xl p-4 text-left transition-all shadow-sm hover:shadow-md flex items-center justify-between cursor-pointer">
+                  <div>
+                    <span class="text-lg font-extrabold text-slate-900 group-hover:text-white">Grade 7</span>
+                    <p class="text-xs text-slate-500 group-hover:text-indigo-100" id="count-G7">0 Learners</p>
+                  </div>
+                  <div class="w-9 h-9 rounded-xl bg-indigo-50 group-hover:bg-white/20 flex items-center justify-center">
+                    <i class="fa-solid fa-arrow-right text-indigo-600 group-hover:text-white transition"></i>
+                  </div>
+                </button>
+
+                <button type="button" onclick="openGradePortal('G8')"
+                  class="w-full group bg-white hover:bg-indigo-600 border-2 border-indigo-200 hover:border-indigo-600 rounded-2xl p-4 text-left transition-all shadow-sm hover:shadow-md flex items-center justify-between cursor-pointer">
+                  <div>
+                    <span class="text-lg font-extrabold text-slate-900 group-hover:text-white">Grade 8</span>
+                    <p class="text-xs text-slate-500 group-hover:text-indigo-100" id="count-G8">0 Learners</p>
+                  </div>
+                  <div class="w-9 h-9 rounded-xl bg-indigo-50 group-hover:bg-white/20 flex items-center justify-center">
+                    <i class="fa-solid fa-arrow-right text-indigo-600 group-hover:text-white transition"></i>
+                  </div>
+                </button>
+
+                <button type="button" onclick="openGradePortal('G9')"
+                  class="w-full group bg-white hover:bg-indigo-600 border-2 border-indigo-200 hover:border-indigo-600 rounded-2xl p-4 text-left transition-all shadow-sm hover:shadow-md flex items-center justify-between cursor-pointer">
+                  <div>
+                    <span class="text-lg font-extrabold text-slate-900 group-hover:text-white">Grade 9</span>
+                    <p class="text-xs text-slate-500 group-hover:text-indigo-100" id="count-G9">0 Learners</p>
+                  </div>
+                  <div class="w-9 h-9 rounded-xl bg-indigo-50 group-hover:bg-white/20 flex items-center justify-center">
+                    <i class="fa-solid fa-arrow-right text-indigo-600 group-hover:text-white transition"></i>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CBA 8-LEVEL GRADING & POINTS RUBRIC KEY (EE1 = 8 PTS TO BE2 = 1 PT) -->
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-award text-amber-500"></i>
+              <span id="hub-rubric-heading">Official CBA Awarding Rubric (EE1 = 8 Points to BE2 = 1 Point)</span>
+            </h3>
+            <p class="text-xs text-slate-500">
+              Every subject mark entered is automatically evaluated and awarded points according to the active rubric below.
+            </p>
+          </div>
+          <button onclick="openRubricModal()"
+            class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold flex items-center gap-2 transition self-start sm:self-auto cursor-pointer">
+            <i class="fa-solid fa-pen-ruler text-amber-400"></i>
+            <span>Customize Scoring Rubric</span>
+          </button>
+        </div>
+
+        <div id="hub-rubric-cards" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
+          <!-- Populated dynamically from active editable rubric -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: ACTIVE GRADE WORKSPACE (MARKS ENTRY, MERIT LIST, REPORTS)   -->
+    <!-- =================================================================== -->
+    <section id="grade-workspace-view" class="hidden space-y-6">
+      
+      <!-- Workspace Top Breadcrumb & Quick Grade Switcher -->
+      <div class="no-print bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button onclick="navigateToHubHome()"
+              class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition cursor-pointer"
+              title="Back to All School Hubs">
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="ws-hub-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                  Primary School Hub • Lower Primary
+                </span>
+                <span id="ws-session-badge" class="text-xs font-semibold text-slate-500">
+                  2026 • Term 1 • End-Term Assessment
+                </span>
+              </div>
+              <h2 id="ws-grade-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+                Grade 1 Assessment Portal
+              </h2>
+            </div>
+          </div>
+
+          <!-- Quick Grade Switcher Pills -->
+          <div class="flex items-center gap-1.5 flex-wrap bg-slate-100 p-1.5 rounded-2xl">
+            <span class="text-[11px] font-bold text-slate-500 px-2">Switch Grade:</span>
+            <div id="quick-grade-pills" class="flex items-center gap-1 flex-wrap"></div>
+          </div>
+        </div>
+
+        <!-- Portal Navigation Tabs (Marks Entry | Merit List | Report Cards) -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+          <div class="flex items-center gap-2 bg-slate-100 p-1.5 rounded-2xl w-full sm:w-auto">
+            <button id="tab-btn-marks" onclick="switchWorkspaceTab('marks')"
+              class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer bg-white text-blue-700 shadow-sm">
+              <i class="fa-solid fa-pen-to-square"></i>
+              <span>1. Marks Entry</span>
+            </button>
+            <button id="tab-btn-merit" onclick="switchWorkspaceTab('merit')"
+              class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer text-slate-600 hover:text-slate-900">
+              <i class="fa-solid fa-ranking-star"></i>
+              <span>2. Merit List</span>
+            </button>
+            <button id="tab-btn-reports" onclick="switchWorkspaceTab('reports')"
+              class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer text-slate-600 hover:text-slate-900">
+              <i class="fa-solid fa-file-invoice"></i>
+              <span>3. Report Cards</span>
+            </button>
+          </div>
+
+          <!-- Summary Stats Pill -->
+          <div class="flex items-center gap-3 text-xs font-semibold text-slate-600">
+            <span class="px-3 py-1.5 rounded-xl bg-slate-100">
+              Learners: <strong id="ws-learner-count" class="text-slate-900">0</strong>
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-slate-100">
+              Class Mean Pts: <strong id="ws-class-mean-pts" class="text-blue-700">0.00</strong> / 8.00
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- TAB 1: MARKS ENTRY & LEARNER MANAGEMENT                         -->
+      <!-- =============================================================== -->
+      <div id="panel-marks" class="space-y-5">
+
+        <!-- Compact Active Rubric Strip inside Marks Entry -->
+        <div class="bg-white rounded-2xl px-4 py-3 shadow-xs border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2 flex-wrap text-xs">
+            <span class="font-extrabold text-slate-800 flex items-center gap-1.5 mr-1">
+              <i class="fa-solid fa-scale-balanced text-blue-600"></i>
+              <span>Active Rubric:</span>
+            </span>
+            <div id="ws-active-rubric-pills" class="flex items-center gap-1.5 flex-wrap">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+          <button onclick="openRubricModal()"
+            class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold flex items-center gap-1.5 self-start lg:self-auto transition cursor-pointer shrink-0">
+            <i class="fa-solid fa-sliders text-blue-600"></i>
+            <span>Edit Rubric</span>
+          </button>
+        </div>
+        
+        <!-- Add New Learner Card -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-user-plus text-emerald-600"></i>
+              <span>Register Learner into <span id="add-learner-grade-label">Grade 1</span></span>
+            </h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="openBulkAddModal()"
+                class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold transition shadow-xs flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-users-plus"></i>
+                <span>+ Bulk Add Learners</span>
+              </button>
+              <button onclick="loadSampleLearnersForCurrentGrade()"
+                class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition cursor-pointer">
+                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Load Demo Learners
+              </button>
+              <button onclick="openClearConfirmModal()"
+                class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer">
+                <i class="fa-solid fa-trash-can mr-1"></i> Clear Class
+              </button>
+            </div>
+          </div>
+
+          <form onsubmit="handleAddLearner(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+            <div class="lg:col-span-3">
+              <label class="block text-xs font-bold text-slate-600 mb-1">Admission / UPI No.</label>
+              <input type="text" id="new-adm-no" required placeholder="e.g. IVO/2026/014"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div class="lg:col-span-5">
+              <label class="block text-xs font-bold text-slate-600 mb-1">Learner Full Name</label>
+              <input type="text" id="new-learner-name" required placeholder="e.g. Faith Mwende Mutua"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div class="lg:col-span-2">
+              <label class="block text-xs font-bold text-slate-600 mb-1">Gender</label>
+              <select id="new-learner-gender"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="F">Female (F)</option>
+                <option value="M">Male (M)</option>
+              </select>
+            </div>
+            <div class="lg:col-span-2 flex items-end">
+              <button type="submit"
+                class="w-full rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-2.5 px-4 transition shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-plus"></i>
+                <span>Add Learner</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Interactive Marks Entry Spreadsheet Table -->
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">
+                Subject Scores Entry (0 – 100%)
+              </h3>
+              <p class="text-xs text-slate-500">
+                Enter percentage marks below. CBA Levels (<strong>EE1</strong> to <strong>BE2</strong>) and Points (<strong>8</strong> to <strong>1</strong>) update automatically.
+              </p>
+            </div>
+            <button onclick="switchWorkspaceTab('merit')"
+              class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition self-start sm:self-auto cursor-pointer">
+              <span>View Ranked Merit List</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <div class="overflow-x-auto custom-scrollbar">
+            <table class="w-full text-left border-collapse">
+              <thead id="marks-table-head" class="bg-slate-100 text-slate-700 text-xs uppercase font-extrabold border-b border-slate-200">
+                <!-- Populated dynamically per grade subjects -->
+              </thead>
+              <tbody id="marks-table-body" class="divide-y divide-slate-200 text-sm">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- TAB 2: MERIT LIST GENERATOR                                     -->
+      <!-- =============================================================== -->
+      <div id="panel-merit" class="hidden space-y-5">
+        
+        <!-- Merit List Action Bar -->
+        <div class="no-print bg-white rounded-3xl p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">
+              Official Class Merit List
+            </h3>
+            <p class="text-xs text-slate-500">
+              Ranked automatically by <strong>Total CBA Points</strong> (EE1 = 8 pts down to BE2 = 1 pt), with Total Percentage Marks as tie-breaker.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Page Orientation Selector for Merit List -->
+            <div class="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-300">
+              <i class="fa-solid fa-up-right-and-down-left-from-center text-slate-600 text-xs"></i>
+              <label for="merit-print-orientation" class="text-xs font-bold text-slate-700">Page:</label>
+              <select id="merit-print-orientation" onchange="syncPrintOrientation(this.value)"
+                class="bg-transparent text-xs font-extrabold text-slate-900 focus:outline-none cursor-pointer">
+                <option value="landscape" selected>Landscape</option>
+                <option value="portrait">Portrait</option>
+              </select>
+            </div>
+
+            <button onclick="exportMeritCSV()"
+              class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm flex items-center gap-2 border border-slate-300 transition cursor-pointer">
+              <i class="fa-solid fa-file-csv text-emerald-600"></i>
+              <span>Export CSV</span>
+            </button>
+            <button onclick="printWithOrientation('merit')"
+              class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition cursor-pointer">
+              <i class="fa-solid fa-print"></i>
+              <span>Print Merit List</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Printable Merit List Sheet -->
+        <div class="print-container bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+          <!-- Official School Merit Header -->
+          <div class="text-center border-b-2 border-slate-800 pb-4 mb-5">
+            <h2 id="merit-school-title" class="text-xl sm:text-2xl font-extrabold uppercase tracking-wide text-slate-900">
+              IVOLENI PRIMARY &amp; JUNIOR SCHOOL
+            </h2>
+            <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-0.5">
+              ULTIMATE COMPETENCY-BASED ASSESSMENT (CBA) — OFFICIAL MERIT LIST
+            </p>
+            <div class="mt-2 inline-flex flex-wrap items-center justify-center gap-3 px-4 py-1.5 rounded-xl bg-slate-100 text-xs sm:text-sm font-bold text-slate-800">
+              <span id="merit-header-hub">PRIMARY SCHOOL HUB</span>
+              <span>•</span>
+              <span id="merit-header-grade">GRADE 1</span>
+              <span>•</span>
+              <span id="merit-header-session">2026 • TERM 1 • END-TERM ASSESSMENT</span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto custom-scrollbar">
+            <table class="w-full text-left border-collapse border border-slate-300">
+              <thead id="merit-table-head" class="bg-slate-800 text-white text-xs uppercase font-bold">
+                <!-- Populated dynamically -->
+              </thead>
+              <tbody id="merit-table-body" class="divide-y divide-slate-300 text-xs sm:text-sm">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- =============================================================== -->
+          <!-- CBA OVERALL & GENERAL PERFORMANCE ANALYSIS SECTION              -->
+          <!-- =============================================================== -->
+          <div id="merit-analysis-section" class="mt-6 pt-6 border-t-2 border-slate-800 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm sm:text-base font-extrabold uppercase tracking-wide text-slate-900 flex items-center gap-2">
+                  <i class="fa-solid fa-chart-pie text-blue-600"></i>
+                  <span>Class CBA Performance &amp; Rubric Analysis</span>
+                </h3>
+                <p class="text-xs text-slate-500">
+                  General class summary, learner level distribution across the active CBA rubric, and learning area rankings.
+                </p>
+              </div>
+              <span id="analysis-overall-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-800 border border-slate-300 self-start sm:self-auto">
+                Class Mean Level: —
+              </span>
+            </div>
+
+            <!-- 4 Key Performance Summary Cards -->
+            <div id="analysis-kpi-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Rubric Level Distribution & Subject-by-Subject Analysis -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <!-- Overall CBA Rubric Level Distribution -->
+              <div class="lg:col-span-5 rounded-2xl border border-slate-300 p-4 bg-slate-50/60 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">
+                    Overall CBA Level Distribution
+                  </h4>
+                  <span class="text-[11px] font-semibold text-slate-500" id="analysis-total-assessed-label">0 Learners</span>
+                </div>
+                <div id="analysis-rubric-distribution" class="space-y-2">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+
+              <!-- Subject / Learning Area CBA Performance Breakdown -->
+              <div class="lg:col-span-7 rounded-2xl border border-slate-300 overflow-hidden bg-white">
+                <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-300 flex items-center justify-between">
+                  <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">
+                    Learning Area (Subject) CBA Performance Ranking
+                  </h4>
+                  <span class="text-[11px] font-semibold text-slate-500">Sorted by Mean Points</span>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse text-xs">
+                    <thead class="bg-slate-50 text-slate-700 font-extrabold uppercase border-b border-slate-200">
+                      <tr>
+                        <th class="py-2 px-3 w-10 text-center">#</th>
+                        <th class="py-2 px-3">Learning Area</th>
+                        <th class="py-2 px-3 text-center">Mean %</th>
+                        <th class="py-2 px-3 text-center">Mean Pts</th>
+                        <th class="py-2 px-3 text-center">CBA Level</th>
+                        <th class="py-2 px-3 text-center" title="Exceeding + Meeting Expectations Share">EE + ME %</th>
+                      </tr>
+                    </thead>
+                    <tbody id="analysis-subject-tbody" class="divide-y divide-slate-200">
+                      <!-- Populated dynamically -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Auto-Generated General Analytical Remarks -->
+            <div id="analysis-narrative-box" class="rounded-2xl bg-blue-50/70 border border-blue-200 p-4 text-xs text-slate-800 leading-relaxed">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Merit List Footer Legend & Signatures -->
+          <div class="mt-6 pt-4 border-t border-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600">
+            <div id="merit-rubric-legend">
+              <strong>CBA Points Key:</strong> EE1 (90–100%)=8 | EE2 (75–89%)=7 | ME1 (58–74%)=6 | ME2 (41–57%)=5 | AE1 (31–40%)=4 | AE2 (21–30%)=3 | BE1 (11–20%)=2 | BE2 (0–10%)=1
+            </div>
+            <div id="merit-footer-brand" class="font-bold text-slate-800 shrink-0">
+              Generated via Ivoleni Primary &amp; Junior School CBA System
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- TAB 3: LEARNER REPORT CARDS GENERATOR                           -->
+      <!-- =============================================================== -->
+      <div id="panel-reports" class="hidden space-y-5">
+        
+        <!-- Report Card Selector & Print Controls -->
+        <div class="no-print bg-white rounded-3xl p-5 shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 flex-1">
+            <label for="report-learner-select" class="text-sm font-extrabold text-slate-800 shrink-0">
+              Select Learner Report:
+            </label>
+            <select id="report-learner-select" onchange="renderReportCards()"
+              class="w-full sm:max-w-md rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-bold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer">
+              <option value="ALL">All Learners in Class (Bulk Print Mode)</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <!-- Page Orientation Selector for Report Cards -->
+            <div class="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-300">
+              <i class="fa-solid fa-file-lines text-indigo-600 text-xs"></i>
+              <label for="report-print-orientation" class="text-xs font-bold text-slate-700">Page:</label>
+              <select id="report-print-orientation" onchange="syncPrintOrientation(this.value)"
+                class="bg-transparent text-xs font-extrabold text-slate-900 focus:outline-none cursor-pointer">
+                <option value="portrait" selected>Portrait (Full Page)</option>
+                <option value="landscape">Landscape</option>
+              </select>
+            </div>
+
+            <button onclick="printWithOrientation('reports')"
+              class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition cursor-pointer">
+              <i class="fa-solid fa-print"></i>
+              <span>Print Report Card(s)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Container where 1 or All Report Card Sheets are rendered -->
+        <div id="report-cards-container" class="space-y-8">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Custom Confirmation Modal (Replaces window.confirm) -->
+  <div id="confirm-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 id="confirm-modal-title" class="text-lg font-extrabold text-slate-900">Clear All Learner Records?</h3>
+      <p id="confirm-modal-msg" class="text-sm text-slate-600">
+        This will remove all learner marks for this specific Grade, Year, and Term. You can always reload demo learners or add new ones.
+      </p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button onclick="closeConfirmModal()"
+          class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm cursor-pointer">
+          Cancel
+        </button>
+        <button id="confirm-modal-action-btn"
+          class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm cursor-pointer">
+          Yes, Clear Class
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- BULK ADD LEARNERS MODAL (PASTE, GRID, CSV, OR COPY FROM TERM)       -->
+  <!-- =================================================================== -->
+  <div id="bulk-add-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto flex flex-col max-h-[92vh]">
+      
+      <!-- Modal Header -->
+      <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 px-6 py-4 text-white flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-users-plus"></i>
+          </div>
+          <div>
+            <h3 class="text-lg sm:text-xl font-extrabold">
+              Bulk Add Learners — <span id="bulk-modal-grade-title" class="text-amber-300">Grade 1</span>
+            </h3>
+            <p class="text-xs text-slate-300" id="bulk-modal-session-subtitle">
+              Session: 2026 • Term 1 • End-Term Assessment
+            </p>
+          </div>
+        </div>
+        <button onclick="closeBulkAddModal()"
+          class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer"
+          title="Close Modal">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Method Selector Tabs -->
+      <div class="bg-slate-100 px-6 py-3 border-b border-slate-200 flex flex-wrap gap-2 shrink-0">
+        <button id="bulk-tab-paste" onclick="switchBulkMethod('paste')"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition cursor-pointer bg-blue-600 text-white shadow-xs">
+          <i class="fa-solid fa-paste"></i>
+          <span>1. Paste List (Excel / Names)</span>
+        </button>
+        <button id="bulk-tab-grid" onclick="switchBulkMethod('grid')"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition cursor-pointer bg-white text-slate-700 hover:bg-slate-200">
+          <i class="fa-solid fa-table-cells"></i>
+          <span>2. Quick Row Grid</span>
+        </button>
+        <button id="bulk-tab-csv" onclick="switchBulkMethod('csv')"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition cursor-pointer bg-white text-slate-700 hover:bg-slate-200">
+          <i class="fa-solid fa-file-csv"></i>
+          <span>3. Upload CSV File</span>
+        </button>
+        <button id="bulk-tab-copy" onclick="switchBulkMethod('copy')"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition cursor-pointer bg-white text-slate-700 hover:bg-slate-200">
+          <i class="fa-solid fa-copy"></i>
+          <span>4. Copy From Another Term</span>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="p-6 overflow-y-auto custom-scrollbar space-y-5 flex-1">
+        
+        <!-- METHOD 1: PASTE LIST (EXCEL / WORD / PLAIN NAMES) -->
+        <div id="bulk-panel-paste" class="space-y-4">
+          <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-4 text-xs text-blue-950 space-y-1.5">
+            <div class="font-extrabold flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-info text-blue-600"></i>
+              <span>How to use Paste List:</span>
+            </div>
+            <p>
+              Copy rows directly from <strong>Excel / Google Sheets</strong> or type one learner per line. Supported formats:
+            </p>
+            <ul class="list-disc list-inside space-y-0.5 text-blue-900 font-medium">
+              <li><code>Admission No, Full Name, Gender</code> (e.g., <code>IVO/2026/001, Faith Mwende Mutua, F</code>)</li>
+              <li><code>Admission No, Full Name</code> (e.g., <code>IVO/2026/002, Brian Kioko Musyoka</code>)</li>
+              <li><code>Full Name only</code> (e.g., <code>Mercy Ndanu Nzioka</code> — Admission No. will be auto-generated below)</li>
+            </ul>
+          </div>
+
+          <!-- Auto-Admission Number Generator Settings -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Auto-Adm Prefix (if omitted)</label>
+              <input type="text" id="bulk-adm-prefix" oninput="parseBulkPasteInput()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-bold bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Starting Sequence No.</label>
+              <input type="number" id="bulk-adm-start" min="1" value="1" oninput="parseBulkPasteInput()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-bold bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Default Gender (if omitted)</label>
+              <select id="bulk-default-gender" onchange="parseBulkPasteInput()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-bold bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="F">Female (F)</option>
+                <option value="M">Male (M)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="bulk-paste-textarea" class="text-xs font-extrabold text-slate-700">
+                Paste or Type Learner List Below:
+              </label>
+              <button type="button" onclick="fillPasteExample()"
+                class="text-xs font-bold text-blue-600 hover:underline cursor-pointer">
+                Insert Sample Format
+              </button>
+            </div>
+            <textarea id="bulk-paste-textarea" rows="6" oninput="parseBulkPasteInput()"
+              placeholder="IVO/2026/101, Alice Wanjiku Kamau, F&#10;IVO/2026/102, David Mutiso Kyalo, M&#10;Grace Syombua Mwikali"
+              class="w-full rounded-2xl border border-slate-300 p-3.5 text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+        </div>
+
+        <!-- METHOD 2: QUICK ROW BUILDER GRID -->
+        <div id="bulk-panel-grid" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <p class="text-xs text-slate-600">
+              Type learner details directly into the rows below. Blank rows are automatically ignored.
+            </p>
+            <button type="button" onclick="appendBulkGridRows(5)"
+              class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold border border-slate-300 transition cursor-pointer">
+              + Add 5 More Rows
+            </button>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl overflow-hidden">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead class="bg-slate-100 text-slate-700 font-extrabold text-xs uppercase border-b border-slate-200">
+                <tr>
+                  <th class="py-2.5 px-3 w-12 text-center">#</th>
+                  <th class="py-2.5 px-3 w-44">Admission / UPI No.</th>
+                  <th class="py-2.5 px-3">Learner Full Name</th>
+                  <th class="py-2.5 px-3 w-28">Gender</th>
+                </tr>
+              </thead>
+              <tbody id="bulk-grid-tbody" class="divide-y divide-slate-200">
+                <!-- Populated with 10 editable rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- METHOD 3: UPLOAD CSV FILE -->
+        <div id="bulk-panel-csv" class="hidden space-y-4">
+          <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="text-xs text-emerald-950 space-y-1">
+              <div class="font-extrabold">Prepare your class list in Excel and save as CSV:</div>
+              <p>Columns: <code>Admission No, Full Name, Gender (M or F)</code></p>
+            </div>
+            <button type="button" onclick="downloadBulkCSVTemplate()"
+              class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-2 shrink-0 cursor-pointer">
+              <i class="fa-solid fa-download"></i>
+              <span>Download CSV Template</span>
+            </button>
+          </div>
+
+          <label class="border-2 border-dashed border-slate-300 hover:border-blue-500 rounded-2xl p-8 flex flex-col items-center justify-center text-center cursor-pointer bg-slate-50 hover:bg-blue-50/40 transition">
+            <i class="fa-solid fa-cloud-arrow-up text-3xl text-blue-600 mb-2"></i>
+            <span class="text-sm font-extrabold text-slate-800">Click to choose a CSV or TXT file</span>
+            <span class="text-xs text-slate-500 mt-1" id="bulk-csv-filename">No file selected yet (.csv, .txt)</span>
+            <input type="file" accept=".csv,.txt" onchange="handleBulkCSVUpload(event)" class="hidden" />
+          </label>
+        </div>
+
+        <!-- METHOD 4: COPY ROSTER FROM ANOTHER TERM / EXAM -->
+        <div id="bulk-panel-copy" class="hidden space-y-4">
+          <div class="bg-indigo-50/80 border border-indigo-200 rounded-2xl p-4 text-xs text-indigo-950">
+            <p class="font-bold">
+              Already registered learners for <span class="bulk-grade-name-inline">this grade</span> in a previous term or exam? Select a source session below to copy the class roster (names &amp; admission numbers) without re-typing!
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
+            <div class="flex-1">
+              <label for="bulk-copy-source-select" class="block text-xs font-bold text-slate-700 mb-1">
+                Select Existing Class Roster to Copy From:
+              </label>
+              <select id="bulk-copy-source-select" onchange="handleBulkCopySourceChange()"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm font-bold bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <!-- Populated dynamically with existing sessions -->
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE PREVIEW & DUPLICATE HANDLING TABLE -->
+        <div class="border-t border-slate-200 pt-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <h4 class="text-sm font-extrabold text-slate-900">
+                Ready to Import Preview
+              </h4>
+              <span id="bulk-preview-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-blue-100 text-blue-800">
+                0 Learners
+              </span>
+            </div>
+
+            <!-- Duplicate Admission Handling Selector -->
+            <div class="flex items-center gap-2 text-xs">
+              <label for="bulk-duplicate-mode" class="font-bold text-slate-600">If Adm No. exists:</label>
+              <select id="bulk-duplicate-mode" onchange="refreshBulkPreviewTable()"
+                class="rounded-lg border border-slate-300 px-2.5 py-1 font-bold text-slate-800 bg-white">
+                <option value="skip">Skip Duplicate</option>
+                <option value="overwrite">Update Learner Name</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="max-h-52 overflow-y-auto custom-scrollbar border border-slate-200 rounded-2xl">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-slate-100 text-slate-700 font-extrabold uppercase sticky top-0">
+                <tr>
+                  <th class="py-2 px-3 w-10 text-center">#</th>
+                  <th class="py-2 px-3">Admission No.</th>
+                  <th class="py-2 px-3">Learner Full Name</th>
+                  <th class="py-2 px-3 text-center">Gender</th>
+                  <th class="py-2 px-3 text-center">Status</th>
+                  <th class="py-2 px-3 text-center w-14">Remove</th>
+                </tr>
+              </thead>
+              <tbody id="bulk-preview-tbody" class="divide-y divide-slate-200">
+                <tr>
+                  <td colspan="6" class="py-6 text-center text-slate-400 font-medium">
+                    Enter or paste learners above to preview before importing.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+        <p class="text-xs text-slate-500" id="bulk-summary-note">
+          No learners queued yet.
+        </p>
+        <div class="flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeBulkAddModal()"
+            class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm border border-slate-300 transition cursor-pointer">
+            Cancel
+          </button>
+          <button type="button" id="bulk-confirm-import-btn" onclick="commitBulkImportLearners()" disabled
+            class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-extrabold text-xs sm:text-sm shadow-sm flex items-center gap-2 transition cursor-pointer">
+            <i class="fa-solid fa-check-double"></i>
+            <span id="bulk-confirm-btn-text">Import 0 Learners</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- EDITABLE CBA SCORING RUBRIC MODAL                                   -->
+  <!-- =================================================================== -->
+  <div id="rubric-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-5xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto flex flex-col max-h-[92vh]">
+      
+      <!-- Modal Header -->
+      <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 px-6 py-4 text-white flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-sliders"></i>
+          </div>
+          <div>
+            <h3 class="text-lg sm:text-xl font-extrabold">
+              Customize CBA Scoring Rubric &amp; Points Scale
+            </h3>
+            <p class="text-xs text-slate-300">
+              Adjust score boundaries (%), points awarded, level codes, and report card descriptors if KNEC/KICD guidelines change.
+            </p>
+          </div>
+        </div>
+        <button onclick="closeRubricModal()"
+          class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer"
+          title="Close Modal">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Toolbar & Validation Banner -->
+      <div class="bg-slate-50 px-6 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="addRubricBandRow()"
+            class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer">
+            <i class="fa-solid fa-plus"></i>
+            <span>Add Custom Level</span>
+          </button>
+          <button type="button" onclick="autoAlignRubricBounds()"
+            class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer"
+            title="Automatically close any gaps or overlaps between consecutive bands">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Auto-Fix Gaps/Overlaps</span>
+          </button>
+        </div>
+
+        <button type="button" onclick="resetRubricDraftToDefault()"
+          class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer">
+          <i class="fa-solid fa-rotate-left"></i>
+          <span>Reset to Default KNEC/CBA (EE1=8 to BE2=1)</span>
+        </button>
+      </div>
+
+      <!-- Validation Alert Strip -->
+      <div id="rubric-validation-banner" class="hidden mx-6 mt-4 p-3 rounded-2xl bg-rose-50 border border-rose-300 text-rose-900 text-xs flex items-start gap-2.5 shrink-0">
+        <i class="fa-solid fa-triangle-exclamation text-rose-600 mt-0.5"></i>
+        <div id="rubric-validation-msg" class="font-semibold"></div>
+      </div>
+
+      <!-- Editable Rubric Table -->
+      <div class="p-6 overflow-y-auto custom-scrollbar flex-1">
+        <div class="border border-slate-200 rounded-2xl overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead class="bg-slate-100 text-slate-700 font-extrabold text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-3 w-12 text-center">#</th>
+                <th class="py-3 px-3 w-28">Level Code</th>
+                <th class="py-3 px-3 w-28 text-center">Min Score (%)</th>
+                <th class="py-3 px-3 w-28 text-center">Max Score (%)</th>
+                <th class="py-3 px-3 w-28 text-center">Points</th>
+                <th class="py-3 px-3 min-w-[200px]">Performance Descriptor</th>
+                <th class="py-3 px-3 min-w-[220px]">Subject Facilitator Remark</th>
+                <th class="py-3 px-3 w-32 text-center">Color Theme</th>
+                <th class="py-3 px-3 w-14 text-center">Del</th>
+              </tr>
+            </thead>
+            <tbody id="rubric-editor-tbody" class="divide-y divide-slate-200">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-3">
+          <strong>Tip:</strong> Order bands from highest score (e.g., 90–100%) down to lowest score (e.g., 0–10%). Saving immediately recalculates all learner levels, points, merit list positions, and report cards across every grade and year.
+        </p>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+        <div class="text-xs text-slate-600 font-medium">
+          Changes are saved locally in your browser and included in JSON backups.
+        </div>
+        <div class="flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeRubricModal()"
+            class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm border border-slate-300 transition cursor-pointer">
+            Cancel
+          </button>
+          <button type="button" onclick="saveRubricChanges()"
+            class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm shadow-sm flex items-center gap-2 transition cursor-pointer">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>Save &amp; Recalculate All</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- EDIT SCHOOL NAME MODAL                                              -->
+  <!-- =================================================================== -->
+  <div id="school-name-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 px-6 py-4 text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-school"></i>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold">Edit School Name</h3>
+            <p class="text-xs text-slate-300">Updates portal header, merit lists, report cards &amp; exports</p>
+          </div>
+        </div>
+        <button onclick="closeSchoolNameModal()"
+          class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveSchoolName(event)" class="p-6 space-y-4">
+        <div>
+          <label for="school-name-input" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">
+            Official School Name
+          </label>
+          <input type="text" id="school-name-input" required maxlength="90"
+            placeholder="e.g. St. Mary's Primary & Junior School"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <p class="text-[11px] text-slate-500 mt-1.5">
+            This name will automatically appear on all printed Merit Lists, Learner Report Cards, and CSV/JSON exports.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeSchoolNameModal()"
+            class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit"
+            class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm shadow-sm flex items-center gap-2 transition cursor-pointer">
+            <i class="fa-solid fa-check"></i>
+            <span>Save School Name</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="no-print bg-white border-t border-slate-200 py-4 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p class="font-semibold text-slate-700">
+        &copy; <span id="footer-year">2026</span> <span id="footer-school-name">Ivoleni Primary &amp; Junior School</span> — Competency-Based Assessment Portal
+      </p>
+      <p id="footer-rubric-summary">
+        8-Level CBA Rubric: EE1 (8) • EE2 (7) • ME1 (6) • ME2 (5) • AE1 (4) • AE2 (3) • BE1 (2) • BE2 (1)
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC (CBA RUBRIC ENGINE, STORAGE, MERIT & REPORT CARDS)  -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * 1. GRADE & CURRICULUM CONFIGURATION (PRIMARY & JUNIOR SCHOOL HUBS)
+     */
+    const GRADE_CONFIG = {
+      G1: {
+        code: 'G1',
+        name: 'Grade 1',
+        hub: 'Primary School Hub',
+        section: 'Lower Primary',
+        themeColor: 'emerald',
+        subjects: [
+          { key: 'eng', name: 'English Language Activities', short: 'ENG' },
+          { key: 'kis', name: 'Kiswahili Language Activities', short: 'KIS' },
+          { key: 'math', name: 'Mathematical Activities', short: 'MATH' },
+          { key: 'env', name: 'Environmental Activities', short: 'ENV' },
+          { key: 'rel', name: 'Religious Education (CRE/IRE)', short: 'CRE/IRE' },
+          { key: 'crt', name: 'Creative Activities', short: 'CREATIVE' },
+        ],
+      },
+      G2: {
+        code: 'G2',
+        name: 'Grade 2',
+        hub: 'Primary School Hub',
+        section: 'Lower Primary',
+        themeColor: 'emerald',
+        subjects: [
+          { key: 'eng', name: 'English Language Activities', short: 'ENG' },
+          { key: 'kis', name: 'Kiswahili Language Activities', short: 'KIS' },
+          { key: 'math', name: 'Mathematical Activities', short: 'MATH' },
+          { key: 'env', name: 'Environmental Activities', short: 'ENV' },
+          { key: 'rel', name: 'Religious Education (CRE/IRE)', short: 'CRE/IRE' },
+          { key: 'crt', name: 'Creative Activities', short: 'CREATIVE' },
+        ],
+      },
+      G3: {
+        code: 'G3',
+        name: 'Grade 3',
+        hub: 'Primary School Hub',
+        section: 'Lower Primary',
+        themeColor: 'emerald',
+        subjects: [
+          { key: 'eng', name: 'English Language Activities', short: 'ENG' },
+          { key: 'kis', name: 'Kiswahili Language Activities', short: 'KIS' },
+          { key: 'math', name: 'Mathematical Activities', short: 'MATH' },
+          { key: 'env', name: 'Environmental Activities', short: 'ENV' },
+          { key: 'rel', name: 'Religious Education (CRE/IRE)', short: 'CRE/IRE' },
+          { key: 'crt', name: 'Creative Activities', short: 'CREATIVE' },
+        ],
+      },
+      G4: {
+        code: 'G4',
+        name: 'Grade 4',
+        hub: 'Primary School Hub',
+        section: 'Upper Primary',
+        themeColor: 'sky',
+        subjects: [
+          { key: 'eng', name: 'English', short: 'ENG' },
+          { key: 'kis', name: 'Kiswahili', short: 'KIS' },
+          { key: 'math', name: 'Mathematics', short: 'MATH' },
+          { key: 'sci', name: 'Science & Technology', short: 'SCI & TECH' },
+          { key: 'agr', name: 'Agriculture & Nutrition', short: 'AGRI' },
+          { key: 'sst', name: 'Social Studies', short: 'SST' },
+          { key: 'rel', name: 'Religious Education (CRE/IRE)', short: 'CRE/IRE' },
+          { key: 'crt', name: 'Creative Arts', short: 'CREATIVE' },
+        ],
+      },
+      G5: {
+        code: 'G5',
+        name: 'Grade 5',
+        hub: 'Primary School Hub',
+        section: 'Upper Primary',
+        themeColor: 'sky',
+        subjects: [
+          { key: 'eng', name: 'English', short: 'ENG' },
+          { key: 'kis', name: 'Kiswahili', short: 'KIS' },
+          { key: 'math', name: 'Mathematics', short: 'MATH' },
+          { key: 'sci', name: 'Science & Technology', short: 'SCI & TECH' },
+          { key: 'agr', name: 'Agriculture & Nutrition', short: 'AGRI' },
+          { key: 'sst', name: 'Social Studies', short: 'SST' },
+          { key: 'rel', name: 'Religious Education (CRE/IRE)', short: 'CRE/IRE' },
+          { key: 'crt', name: 'Creative Arts', short: 'CREATIVE' },
+        ],
+      },
+      G6: {
+        code: 'G6',
+        name: 'Grade 6',
+        hub: 'Primary School Hub',
+        section: 'Upper Primary',
+        themeColor: 'sky',
+        subjects: [
+          { key: 'eng', name: 'English', short: 'ENG' },
+          { key: 'kis', name: 'Kiswahili', short: 'KIS' },
+          { key: 'math', name: 'Mathematics', short: 'MATH' },
+          { key: 'sci', name: 'Science & Technology', short: 'SCI & TECH' },
+          { key: 'agr', name: 'Agriculture & Nutrition', short: 'AGRI' },
+          { key: 'sst', name: 'Social Studies', short: 'SST' },
+          { key: 'rel', name: 'Religious Education (CRE/IRE)', short: 'CRE/IRE' },
+          { key: 'crt', name: 'Creative Arts', short: 'CREATIVE' },
+        ],
+      },
+      G7: {
+        code: 'G7',
+        name: 'Grade 7',
+        hub: 'Junior School Hub',
+        section: 'Junior Secondary (JSS)',
+        themeColor: 'indigo',
+        subjects: [
+          { key: 'eng', name: 'English', short: 'ENG' },
+          { key: 'kis', name: 'Kiswahili', short: 'KIS' },
+          { key: 'math', name: 'Mathematics', short: 'MATH' },
+          { key: 'isc', name: 'Integrated Science', short: 'INT SCI' },
+          { key: 'agr', name: 'Agriculture & Nutrition', short: 'AGRI' },
+          { key: 'sst', name: 'Social Studies', short: 'SST' },
+          { key: 'pre', name: 'Pre-Technical Studies', short: 'PRE-TECH' },
+          { key: 'rel', name: 'Religious Education (CRE/IRE)', short: 'CRE/IRE' },
+          { key: 'cas', name: 'Creative Arts & Sports', short: 'CAS' },
+        ],
+      },
+      G8: {
+        code: 'G8',
+        name: 'Grade 8',
+        hub: 'Junior School Hub',
+        section: 'Junior Secondary (JSS)',
+        themeColor: 'indigo',
+        subjects: [
+          { key: 'eng', name: 'English', short: 'ENG' },
+          { key: 'kis', name: 'Kiswahili', short: 'KIS' },
+          { key: 'math', name: 'Mathematics', short: 'MATH' },
+          { key: 'isc', name: 'Integrated Science', short: 'INT SCI' },
+          { key: 'agr', name: 'Agriculture & Nutrition', short: 'AGRI' },
+          { key: 'sst', name: 'Social Studies', short: 'SST' },
+          { key: 'pre', name: 'Pre-Technical Studies', short: 'PRE-TECH' },
+          { key: 'rel', name: 'Religious Education (CRE/IRE)', short: 'CRE/IRE' },
+          { key: 'cas', name: 'Creative Arts & Sports', short: 'CAS' },
+        ],
+      },
+      G9: {
+        code: 'G9',
+        name: 'Grade 9',
+        hub: 'Junior School Hub',
+        section: 'Junior Secondary (JSS)',
+        themeColor: 'indigo',
+        subjects: [
+          { key: 'eng', name: 'English', short: 'ENG' },
+          { key: 'kis', name: 'Kiswahili', short: 'KIS' },
+          { key: 'math', name: 'Mathematics', short: 'MATH' },
+          { key: 'isc', name: 'Integrated Science', short: 'INT SCI' },
+          { key: 'agr', name: 'Agriculture & Nutrition', short: 'AGRI' },
+          { key: 'sst', name: 'Social Studies', short: 'SST' },
+          { key: 'pre', name: 'Pre-Technical Studies', short: 'PRE-TECH' },
+          { key: 'rel', name: 'Religious Education (CRE/IRE)', short: 'CRE/IRE' },
+          { key: 'cas', name: 'Creative Arts & Sports', short: 'CAS' },
+        ],
+      },
+    };
+
+    /**
+     * 2. EDITABLE CBA 8-LEVEL GRADING & POINTS RUBRIC ENGINE
+     * Default scale:
+     * EE1 (90-100%) -> 8 Points
+     * EE2 (75-89%)  -> 7 Points
+     * ME1 (58-74%)  -> 6 Points
+     * ME2 (41-57%)  -> 5 Points
+     * AE1 (31-40%)  -> 4 Points
+     * AE2 (21-30%)  -> 3 Points
+     * BE1 (11-20%)  -> 2 Points
+     * BE2 (0-10%)   -> 1 Point
+     */
+    const RUBRIC_STORAGE_KEY = 'ivoleni_cba_rubric_v1';
+
+    const RUBRIC_COLOR_THEMES = {
+      emerald: {
+        label: 'Emerald Green',
+        badgeClass: 'bg-emerald-600 text-white border-emerald-700',
+        pillClass: 'bg-emerald-600 text-white',
+        cardClass: 'bg-emerald-50 border-emerald-300',
+        titleClass: 'text-emerald-950',
+        subClass: 'text-emerald-700',
+        descClass: 'text-emerald-800',
+      },
+      teal: {
+        label: 'Teal',
+        badgeClass: 'bg-teal-600 text-white border-teal-700',
+        pillClass: 'bg-teal-600 text-white',
+        cardClass: 'bg-teal-50 border-teal-300',
+        titleClass: 'text-teal-950',
+        subClass: 'text-teal-700',
+        descClass: 'text-teal-800',
+      },
+      blue: {
+        label: 'Royal Blue',
+        badgeClass: 'bg-blue-600 text-white border-blue-700',
+        pillClass: 'bg-blue-600 text-white',
+        cardClass: 'bg-blue-50 border-blue-300',
+        titleClass: 'text-blue-950',
+        subClass: 'text-blue-700',
+        descClass: 'text-blue-800',
+      },
+      sky: {
+        label: 'Sky Blue',
+        badgeClass: 'bg-sky-600 text-white border-sky-700',
+        pillClass: 'bg-sky-600 text-white',
+        cardClass: 'bg-sky-50 border-sky-300',
+        titleClass: 'text-sky-950',
+        subClass: 'text-sky-700',
+        descClass: 'text-sky-800',
+      },
+      amber: {
+        label: 'Amber Gold',
+        badgeClass: 'bg-amber-500 text-white border-amber-600',
+        pillClass: 'bg-amber-500 text-white',
+        cardClass: 'bg-amber-50 border-amber-300',
+        titleClass: 'text-amber-950',
+        subClass: 'text-amber-700',
+        descClass: 'text-amber-800',
+      },
+      orange: {
+        label: 'Orange',
+        badgeClass: 'bg-orange-500 text-white border-orange-600',
+        pillClass: 'bg-orange-500 text-white',
+        cardClass: 'bg-orange-50 border-orange-300',
+        titleClass: 'text-orange-950',
+        subClass: 'text-orange-700',
+        descClass: 'text-orange-800',
+      },
+      rose: {
+        label: 'Rose',
+        badgeClass: 'bg-rose-500 text-white border-rose-600',
+        pillClass: 'bg-rose-500 text-white',
+        cardClass: 'bg-rose-50 border-rose-300',
+        titleClass: 'text-rose-950',
+        subClass: 'text-rose-700',
+        descClass: 'text-rose-800',
+      },
+      red: {
+        label: 'Crimson Red',
+        badgeClass: 'bg-red-600 text-white border-red-700',
+        pillClass: 'bg-red-600 text-white',
+        cardClass: 'bg-red-50 border-red-300',
+        titleClass: 'text-red-950',
+        subClass: 'text-red-700',
+        descClass: 'text-red-800',
+      },
+    };
+
+    const DEFAULT_CBA_RUBRIC = [
+      {
+        level: 'EE1',
+        min: 90,
+        max: 100,
+        points: 8,
+        descriptor: 'Exceeding Expectations 1',
+        remark: 'Outstanding mastery of competencies.',
+        color: 'emerald',
+      },
+      {
+        level: 'EE2',
+        min: 75,
+        max: 89,
+        points: 7,
+        descriptor: 'Exceeding Expectations 2',
+        remark: 'Very strong understanding & application.',
+        color: 'teal',
+      },
+      {
+        level: 'ME1',
+        min: 58,
+        max: 74,
+        points: 6,
+        descriptor: 'Meeting Expectations 1',
+        remark: 'Good grasp of expected learning outcomes.',
+        color: 'blue',
+      },
+      {
+        level: 'ME2',
+        min: 41,
+        max: 57,
+        points: 5,
+        descriptor: 'Meeting Expectations 2',
+        remark: 'Satisfactory achievement of competencies.',
+        color: 'sky',
+      },
+      {
+        level: 'AE1',
+        min: 31,
+        max: 40,
+        points: 4,
+        descriptor: 'Approaching Expectations 1',
+        remark: 'Developing well; needs steady practice.',
+        color: 'amber',
+      },
+      {
+        level: 'AE2',
+        min: 21,
+        max: 30,
+        points: 3,
+        descriptor: 'Approaching Expectations 2',
+        remark: 'Requires targeted support & revision.',
+        color: 'orange',
+      },
+      {
+        level: 'BE1',
+        min: 11,
+        max: 20,
+        points: 2,
+        descriptor: 'Below Expectations 1',
+        remark: 'Needs close remedial guidance.',
+        color: 'rose',
+      },
+      {
+        level: 'BE2',
+        min: 0,
+        max: 10,
+        points: 1,
+        descriptor: 'Below Expectations 2',
+        remark: 'Immediate individualized intervention needed.',
+        color: 'red',
+      },
+    ];
+
+    function cloneRubric(rubricList) {
+      return JSON.parse(JSON.stringify(rubricList));
+    }
+
+    function getMaxRubricPoints() {
+      if (!appState.rubric || appState.rubric.length === 0) return 8;
+      return Math.max(...appState.rubric.map((b) => Number(b.points) || 0));
+    }
+
+    function getSortedRubricBands() {
+      return [...(appState.rubric || DEFAULT_CBA_RUBRIC)].sort(
+        (a, b) => Number(b.min) - Number(a.min) || Number(b.points) - Number(a.points)
+      );
+    }
+
+    function evaluateCBAScore(rawScore) {
+      if (rawScore === '' || rawScore === null || rawScore === undefined || isNaN(rawScore)) {
+        return {
+          level: '-',
+          points: 0,
+          descriptor: 'Not Assessed',
+          remark: 'Pending assessment',
+          badgeClass: 'bg-slate-100 text-slate-500 border-slate-200',
+        };
+      }
+
+      const score = Math.max(0, Math.min(100, Number(rawScore)));
+      const bands = getSortedRubricBands();
+
+      for (let i = 0; i < bands.length; i++) {
+        const band = bands[i];
+        if (score >= Number(band.min) && score <= Number(band.max)) {
+          const theme = RUBRIC_COLOR_THEMES[band.color] || RUBRIC_COLOR_THEMES.blue;
+          return {
+            level: band.level,
+            points: Number(band.points),
+            descriptor: band.descriptor,
+            remark: band.remark || band.descriptor,
+            badgeClass: theme.badgeClass,
+          };
+        }
+      }
+
+      // Fallback to nearest band if custom ranges have a small gap
+      const fallbackBand =
+        bands.find((b) => score >= Number(b.min)) || bands[bands.length - 1] || DEFAULT_CBA_RUBRIC[7];
+      const fallbackTheme = RUBRIC_COLOR_THEMES[fallbackBand.color] || RUBRIC_COLOR_THEMES.slate;
+      return {
+        level: fallbackBand.level,
+        points: Number(fallbackBand.points),
+        descriptor: fallbackBand.descriptor,
+        remark: fallbackBand.remark || fallbackBand.descriptor,
+        badgeClass: fallbackTheme ? fallbackTheme.badgeClass : 'bg-slate-600 text-white border-slate-700',
+      };
+    }
+
+    /**
+     * Converts Mean Points back into an Overall CBA Level using the active rubric
+     */
+    function evaluateOverallMeanPoints(meanPts) {
+      if (!meanPts || meanPts <= 0) {
+        return { level: '-', descriptor: 'Not Assessed', badgeClass: 'bg-slate-200 text-slate-700' };
+      }
+
+      const bands = [...(appState.rubric || DEFAULT_CBA_RUBRIC)].sort(
+        (a, b) => Number(b.points) - Number(a.points)
+      );
+
+      for (let i = 0; i < bands.length; i++) {
+        const band = bands[i];
+        const pts = Number(band.points);
+        const nextPts = i + 1 < bands.length ? Number(bands[i + 1].points) : 0;
+        const threshold = i + 1 < bands.length ? (pts + nextPts) / 2 : 0;
+
+        if (meanPts >= threshold) {
+          const theme = RUBRIC_COLOR_THEMES[band.color] || RUBRIC_COLOR_THEMES.blue;
+          return {
+            level: band.level,
+            descriptor: band.descriptor,
+            badgeClass: theme.badgeClass,
+          };
+        }
+      }
+
+      const lowest = bands[bands.length - 1];
+      const lowestTheme = RUBRIC_COLOR_THEMES[lowest.color] || RUBRIC_COLOR_THEMES.red;
+      return {
+        level: lowest.level,
+        descriptor: lowest.descriptor,
+        badgeClass: lowestTheme.badgeClass,
+      };
+    }
+
+    /**
+     * 3. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+     */
+    const STORAGE_KEY = 'ivoleni_cba_system_v1';
+    const SCHOOL_NAME_STORAGE_KEY = 'ivoleni_cba_school_name_v1';
+    const DEFAULT_SCHOOL_NAME = 'Ivoleni Primary & Junior School';
+
+    let appState = {
+      schoolName: DEFAULT_SCHOOL_NAME,
+      year: '2026',
+      term: 'Term 1',
+      exam: 'End-Term Assessment',
+      activeGrade: null, // 'G1' .. 'G9' or null when on Hub Home
+      activeTab: 'marks', // 'marks' | 'merit' | 'reports'
+      rubric: cloneRubric(DEFAULT_CBA_RUBRIC),
+      records: {}, // Keyed by `${year}__${term}__${exam}__${gradeCode}` -> Array of learner objects
+    };
+
+    function getSessionBucketKey(gradeCode = appState.activeGrade) {
+      return `${appState.year}__${appState.term}__${appState.exam}__${gradeCode}`;
+    }
+
+    function saveStateToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.records));
+        localStorage.setItem(RUBRIC_STORAGE_KEY, JSON.stringify(appState.rubric));
+        localStorage.setItem(SCHOOL_NAME_STORAGE_KEY, appState.schoolName);
+      } catch (err) {
+        console.error('Failed to save to localStorage:', err);
+      }
+    }
+
+    function loadStateFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          appState.records = JSON.parse(raw) || {};
+        }
+        const rawRubric = localStorage.getItem(RUBRIC_STORAGE_KEY);
+        if (rawRubric) {
+          const parsedRubric = JSON.parse(rawRubric);
+          if (Array.isArray(parsedRubric) && parsedRubric.length > 0) {
+            appState.rubric = parsedRubric;
+          }
+        }
+        const savedSchoolName = localStorage.getItem(SCHOOL_NAME_STORAGE_KEY);
+        if (savedSchoolName && savedSchoolName.trim()) {
+          appState.schoolName = savedSchoolName.trim();
+        }
+      } catch (err) {
+        console.error('Failed to read localStorage:', err);
+        appState.records = {};
+        appState.rubric = cloneRubric(DEFAULT_CBA_RUBRIC);
+      }
+    }
+
+    /**
+     * Seeds realistic Kenyan sample learners for a grade if empty so the user
+     * can immediately see Merit Lists and Report Cards in action.
+     */
+    function generateSampleLearners(gradeCode) {
+      const cfg = GRADE_CONFIG[gradeCode];
+      const yr = appState.year;
+      const sampleStudents = [
+        { adm: `IVO/${yr}/${gradeCode}-01`, name: 'Faith Mwende Mutua', gender: 'F', base: 92 },
+        { adm: `IVO/${yr}/${gradeCode}-02`, name: 'Brian Kioko Musyoka', gender: 'M', base: 81 },
+        { adm: `IVO/${yr}/${gradeCode}-03`, name: 'Mercy Ndanu Nzioka', gender: 'F', base: 68 },
+        { adm: `IVO/${yr}/${gradeCode}-04`, name: 'Kevin Mwendwa Wambua', gender: 'M', base: 52 },
+        { adm: `IVO/${yr}/${gradeCode}-05`, name: 'Esther Kaluki Kavindu', gender: 'F', base: 36 },
+      ];
+
+      return sampleStudents.map((st, idx) => {
+        const scores = {};
+        cfg.subjects.forEach((subj, sIdx) => {
+          // Slight deterministic variation around the student's base score
+          const offset = ((idx + sIdx) % 5) * 3 - 5;
+          scores[subj.key] = Math.max(8, Math.min(99, st.base + offset));
+        });
+        return {
+          id: `${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+          admNo: st.adm,
+          name: st.name,
+          gender: st.gender,
+          scores,
+        };
+      });
+    }
+
+    function ensureInitialDemoData() {
+      // Pre-populate Grade 1, Grade 4, and Grade 7 for 2026 Term 1 End-Term on very first visit
+      const defaultGrades = ['G1', 'G4', 'G7'];
+      let seeded = false;
+      defaultGrades.forEach((g) => {
+        const bucket = `2026__Term 1__End-Term Assessment__${g}`;
+        if (!appState.records[bucket]) {
+          appState.records[bucket] = generateSampleLearners(g);
+          seeded = true;
+        }
+      });
+      if (seeded) saveStateToStorage();
+    }
+
+    /**
+     * 4. INITIALIZATION & SESSION SELECTOR (2026 - 2040)
+     */
+    function initApp() {
+      // Populate Year Dropdown strictly from 2026 to 2040
+      const yearSelect = document.getElementById('year-select');
+      yearSelect.innerHTML = '';
+      for (let y = 2026; y <= 2040; y++) {
+        const opt = document.createElement('option');
+        opt.value = String(y);
+        opt.textContent = String(y);
+        yearSelect.appendChild(opt);
+      }
+
+      loadStateFromStorage();
+      ensureInitialDemoData();
+
+      // Build Quick Grade Pills inside Workspace
+      const pillsContainer = document.getElementById('quick-grade-pills');
+      Object.keys(GRADE_CONFIG).forEach((gCode) => {
+        const btn = document.createElement('button');
+        btn.id = `pill-${gCode}`;
+        btn.textContent = GRADE_CONFIG[gCode].name;
+        btn.onclick = () => openGradePortal(gCode);
+        btn.className =
+          'px-2.5 py-1 rounded-xl text-xs font-bold transition cursor-pointer bg-white text-slate-700 hover:bg-blue-50';
+        pillsContainer.appendChild(btn);
+      });
+
+      renderDynamicRubricDisplays();
+      renderSchoolNameDisplays();
+      updateSessionLabelsAndCounts();
+    }
+
+    /**
+     * EDITABLE SCHOOL NAME HANDLERS
+     */
+    function getSafeFilePrefix() {
+      const cleaned = (appState.schoolName || DEFAULT_SCHOOL_NAME)
+        .trim()
+        .replace(/[^a-zA-Z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '');
+      return cleaned || 'School_CBA';
+    }
+
+    function renderSchoolNameDisplays() {
+      const name = (appState.schoolName || DEFAULT_SCHOOL_NAME).trim();
+      const upperName = name.toUpperCase();
+
+      document.title = `${name} — CBA Merit & Report Card System`;
+
+      const headerEl = document.getElementById('header-school-name');
+      if (headerEl) headerEl.textContent = upperName;
+
+      const meritTitleEl = document.getElementById('merit-school-title');
+      if (meritTitleEl) meritTitleEl.textContent = upperName;
+
+      const meritBrandEl = document.getElementById('merit-footer-brand');
+      if (meritBrandEl) meritBrandEl.textContent = `Generated via ${name} CBA System`;
+
+      const footerNameEl = document.getElementById('footer-school-name');
+      if (footerNameEl) footerNameEl.textContent = name;
+    }
+
+    function openSchoolNameModal() {
+      const input = document.getElementById('school-name-input');
+      input.value = appState.schoolName || DEFAULT_SCHOOL_NAME;
+      document.getElementById('school-name-modal').classList.remove('hidden');
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 40);
+    }
+
+    function closeSchoolNameModal() {
+      document.getElementById('school-name-modal').classList.add('hidden');
+    }
+
+    function saveSchoolName(event) {
+      event.preventDefault();
+      const input = document.getElementById('school-name-input');
+      const newName = input.value.trim();
+      if (!newName) return;
+
+      appState.schoolName = newName;
+      saveStateToStorage();
+      renderSchoolNameDisplays();
+
+      if (appState.activeGrade && appState.activeTab === 'reports') {
+        renderReportCards();
+      }
+
+      closeSchoolNameModal();
+      showToast(`School name updated to "${newName}"`, 'success');
+    }
+
+    /**
+     * 5. SESSION & NAVIGATION HANDLERS
+     */
+    function handleSessionChange() {
+      appState.year = document.getElementById('year-select').value;
+      appState.term = document.getElementById('term-select').value;
+      appState.exam = document.getElementById('exam-select').value;
+
+      updateSessionLabelsAndCounts();
+      if (appState.activeGrade) {
+        renderActiveGradeWorkspace();
+      }
+    }
+
+    function updateSessionLabelsAndCounts() {
+      const sessionText = `${appState.year} • ${appState.term} • ${appState.exam}`;
+      const bannerLabel = document.getElementById('banner-session-label');
+      if (bannerLabel) bannerLabel.textContent = sessionText;
+
+      const wsBadge = document.getElementById('ws-session-badge');
+      if (wsBadge) wsBadge.textContent = sessionText;
+
+      const footerYear = document.getElementById('footer-year');
+      if (footerYear) footerYear.textContent = appState.year;
+
+      Object.keys(GRADE_CONFIG).forEach((gCode) => {
+        const countEl = document.getElementById(`count-${gCode}`);
+        if (countEl) {
+          const bucket = getSessionBucketKey(gCode);
+          const count = (appState.records[bucket] || []).length;
+          countEl.textContent = `${count} ${count === 1 ? 'Learner' : 'Learners'}`;
+        }
+      });
+    }
+
+    function navigateToHubHome() {
+      appState.activeGrade = null;
+      document.getElementById('grade-workspace-view').classList.add('hidden');
+      document.getElementById('hub-home-view').classList.remove('hidden');
+      updateSessionLabelsAndCounts();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openGradePortal(gradeCode) {
+      if (!GRADE_CONFIG[gradeCode]) return;
+      appState.activeGrade = gradeCode;
+      document.getElementById('hub-home-view').classList.add('hidden');
+      document.getElementById('grade-workspace-view').classList.remove('hidden');
+      renderActiveGradeWorkspace();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchWorkspaceTab(tabName) {
+      appState.activeTab = tabName;
+      const tabs = ['marks', 'merit', 'reports'];
+      tabs.forEach((t) => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const panel = document.getElementById(`panel-${t}`);
+        if (t === tabName) {
+          btn.className =
+            'flex-1 sm:flex-initial px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer bg-white text-blue-700 shadow-sm';
+          panel.classList.remove('hidden');
+        } else {
+          btn.className =
+            'flex-1 sm:flex-initial px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer text-slate-600 hover:text-slate-900';
+          panel.classList.add('hidden');
+        }
+      });
+
+      if (tabName === 'marks') renderMarksEntryTable();
+      if (tabName === 'merit') renderMeritList();
+      if (tabName === 'reports') {
+        populateReportLearnerDropdown();
+        renderReportCards();
+      }
+    }
+
+    /**
+     * Renders the active scoring rubric across the Hub Dashboard,
+     * Marks Entry bar, Merit List legend, and Footer.
+     */
+    function renderDynamicRubricDisplays() {
+      const bands = getSortedRubricBands();
+      const topBand = bands[0] || { level: 'EE1', points: 8 };
+      const bottomBand = bands[bands.length - 1] || { level: 'BE2', points: 1 };
+
+      // 1. Hub Dashboard Heading & Cards
+      const hubHeading = document.getElementById('hub-rubric-heading');
+      if (hubHeading) {
+        hubHeading.textContent = `Official CBA ${bands.length}-Level Awarding Rubric (${topBand.level} = ${topBand.points} Points to ${bottomBand.level} = ${bottomBand.points} Point${Number(bottomBand.points) === 1 ? '' : 's'})`;
+      }
+
+      const hubCards = document.getElementById('hub-rubric-cards');
+      if (hubCards) {
+        hubCards.innerHTML = bands
+          .map((b) => {
+            const theme = RUBRIC_COLOR_THEMES[b.color] || RUBRIC_COLOR_THEMES.blue;
+            return `
+              <div class="rounded-2xl p-3 border text-center ${theme.cardClass}">
+                <span class="inline-block px-2.5 py-0.5 rounded-lg font-extrabold text-xs ${theme.pillClass}">${escapeHtml(b.level)}</span>
+                <div class="text-sm font-extrabold mt-1.5 ${theme.titleClass}">${b.points} ${Number(b.points) === 1 ? 'Point' : 'Points'}</div>
+                <div class="text-[11px] font-semibold ${theme.subClass}">${b.min}% – ${b.max}%</div>
+                <div class="text-[10px] mt-0.5 line-clamp-1 ${theme.descClass}" title="${escapeHtml(b.descriptor)}">${escapeHtml(b.descriptor)}</div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      // 2. Marks Entry Compact Active Rubric Pills
+      const wsPills = document.getElementById('ws-active-rubric-pills');
+      if (wsPills) {
+        wsPills.innerHTML = bands
+          .map((b) => {
+            const theme = RUBRIC_COLOR_THEMES[b.color] || RUBRIC_COLOR_THEMES.blue;
+            return `
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold border ${theme.cardClass} ${theme.titleClass}">
+                <span class="px-1.5 py-0.2 rounded text-[10px] font-extrabold ${theme.pillClass}">${escapeHtml(b.level)}</span>
+                <span>${b.min}-${b.max}% (${b.points}p)</span>
+              </span>
+            `;
+          })
+          .join('');
+      }
+
+      // 3. Merit List Legend & Footer Summary
+      const summaryLine = bands
+        .map((b) => `${escapeHtml(b.level)} (${b.min}–${b.max}%)=${b.points}`)
+        .join(' | ');
+
+      const meritLegend = document.getElementById('merit-rubric-legend');
+      if (meritLegend) {
+        meritLegend.innerHTML = `<strong>CBA Points Key:</strong> ${summaryLine}`;
+      }
+
+      const footerSummary = document.getElementById('footer-rubric-summary');
+      if (footerSummary) {
+        footerSummary.textContent = `${bands.length}-Level CBA Rubric: ${bands.map((b) => `${b.level} (${b.points})`).join(' • ')}`;
+      }
+    }
+
+    /**
+     * 6. COMPUTE LEARNER PERFORMANCE & MERIT RANKING
+     */
+    function getComputedLearnersForCurrentGrade() {
+      const cfg = GRADE_CONFIG[appState.activeGrade];
+      const bucket = getSessionBucketKey();
+      const rawLearners = appState.records[bucket] || [];
+
+      const computed = rawLearners.map((learner) => {
+        let totalMarks = 0;
+        let totalPoints = 0;
+        let assessedCount = 0;
+        const subjectDetails = {};
+
+        cfg.subjects.forEach((subj) => {
+          const val = learner.scores ? learner.scores[subj.key] : '';
+          const hasScore = val !== '' && val !== null && val !== undefined && !isNaN(val);
+          const numericScore = hasScore ? Math.max(0, Math.min(100, Number(val))) : null;
+          const evalResult = evaluateCBAScore(numericScore);
+
+          if (hasScore) {
+            totalMarks += numericScore;
+            totalPoints += evalResult.points;
+            assessedCount += 1;
+          }
+
+          subjectDetails[subj.key] = {
+            score: numericScore,
+            ...evalResult,
+          };
+        });
+
+        const maxPossibleMarks = cfg.subjects.length * 100;
+        const maxPossiblePoints = cfg.subjects.length * getMaxRubricPoints();
+        const meanScore = assessedCount > 0 ? totalMarks / cfg.subjects.length : 0;
+        const meanPoints = assessedCount > 0 ? totalPoints / cfg.subjects.length : 0;
+        const overallRubric = evaluateOverallMeanPoints(meanPoints);
+
+        return {
+          ...learner,
+          subjectDetails,
+          totalMarks,
+          maxPossibleMarks,
+          meanScore,
+          totalPoints,
+          maxPossiblePoints,
+          meanPoints,
+          overallRubric,
+          assessedCount,
+        };
+      });
+
+      // Sort by Total Points (descending), then Total Marks (descending) for Merit Ranking
+      const ranked = [...computed].sort((a, b) => {
+        if (b.totalPoints !== a.totalPoints) return b.totalPoints - a.totalPoints;
+        return b.totalMarks - a.totalMarks;
+      });
+
+      // Assign Rank (handling exact ties cleanly)
+      let currentRank = 1;
+      ranked.forEach((item, idx) => {
+        if (
+          idx > 0 &&
+          item.totalPoints === ranked[idx - 1].totalPoints &&
+          item.totalMarks === ranked[idx - 1].totalMarks
+        ) {
+          item.rank = ranked[idx - 1].rank;
+        } else {
+          item.rank = currentRank;
+        }
+        currentRank++;
+      });
+
+      // Map rank back onto insertion-order list for Marks Entry table
+      const rankById = {};
+      ranked.forEach((r) => (rankById[r.id] = r.rank));
+      computed.forEach((c) => (c.rank = rankById[c.id]));
+
+      return {
+        insertionOrder: computed,
+        meritOrder: ranked,
+        totalInClass: computed.length,
+      };
+    }
+
+    /**
+     * 7. RENDER ACTIVE GRADE WORKSPACE
+     */
+    function renderActiveGradeWorkspace() {
+      const cfg = GRADE_CONFIG[appState.activeGrade];
+      if (!cfg) return;
+
+      // Update Header Titles & Theme Badge
+      document.getElementById('ws-grade-title').textContent = `${cfg.name} Assessment Portal`;
+      document.getElementById('add-learner-grade-label').textContent = cfg.name;
+
+      const hubBadge = document.getElementById('ws-hub-badge');
+      hubBadge.textContent = `${cfg.hub} • ${cfg.section}`;
+      if (cfg.themeColor === 'emerald') {
+        hubBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+      } else if (cfg.themeColor === 'sky') {
+        hubBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800';
+      } else {
+        hubBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800';
+      }
+
+      // Highlight active grade pill
+      Object.keys(GRADE_CONFIG).forEach((gCode) => {
+        const pill = document.getElementById(`pill-${gCode}`);
+        if (gCode === appState.activeGrade) {
+          pill.className = 'px-2.5 py-1 rounded-xl text-xs font-extrabold transition cursor-pointer bg-blue-600 text-white shadow-xs';
+        } else {
+          pill.className = 'px-2.5 py-1 rounded-xl text-xs font-bold transition cursor-pointer bg-white text-slate-700 hover:bg-blue-50';
+        }
+      });
+
+      renderMarksEntryTable();
+      if (appState.activeTab === 'merit') renderMeritList();
+      if (appState.activeTab === 'reports') {
+        populateReportLearnerDropdown();
+        renderReportCards();
+      }
+    }
+
+    function renderMarksEntryTable() {
+      const cfg = GRADE_CONFIG[appState.activeGrade];
+      const { insertionOrder, totalInClass } = getComputedLearnersForCurrentGrade();
+
+      // Update class summary stats
+      document.getElementById('ws-learner-count').textContent = totalInClass;
+      const avgPts =
+        totalInClass > 0
+          ? (insertionOrder.reduce((sum, l) => sum + l.meanPoints, 0) / totalInClass).toFixed(2)
+          : '0.00';
+      document.getElementById('ws-class-mean-pts').textContent = avgPts;
+      const meanPtsContainer = document.getElementById('ws-class-mean-pts')?.parentElement;
+      if (meanPtsContainer) {
+        meanPtsContainer.innerHTML = `Class Mean Pts: <strong id="ws-class-mean-pts" class="text-blue-700">${avgPts}</strong> / ${getMaxRubricPoints().toFixed(2)}`;
+      }
+
+      const thead = document.getElementById('marks-table-head');
+      let headHtml = `
+        <tr>
+          <th class="py-3 px-3 sticky left-0 bg-slate-100 z-20 border-r border-slate-200">Adm No.</th>
+          <th class="py-3 px-3 min-w-[180px]">Learner Name</th>
+          <th class="py-3 px-2 text-center">Sex</th>
+      `;
+      cfg.subjects.forEach((subj) => {
+        headHtml += `<th class="py-3 px-2 text-center min-w-[90px]" title="${escapeHtml(subj.name)}">${escapeHtml(subj.short)}</th>`;
+      });
+      headHtml += `
+          <th class="py-3 px-3 text-center bg-blue-50 text-blue-900">Total Pts</th>
+          <th class="py-3 px-3 text-center bg-blue-50 text-blue-900">Mean Pts</th>
+          <th class="py-3 px-3 text-center bg-blue-50 text-blue-900">Overall</th>
+          <th class="py-3 px-3 text-center">Actions</th>
+        </tr>
+      `;
+      thead.innerHTML = headHtml;
+
+      const tbody = document.getElementById('marks-table-body');
+      if (insertionOrder.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="${cfg.subjects.length + 7}" class="py-10 text-center text-slate-500">
+              <p class="font-bold text-slate-700">No learners registered in ${escapeHtml(cfg.name)} for this session yet.</p>
+              <p class="text-xs mt-1">Use the form above, click <strong>"+ Bulk Add Learners"</strong>, or click <strong>"Load Demo Learners"</strong> to get started.</p>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = insertionOrder
+        .map((learner) => {
+          let rowCells = `
+            <td class="py-2.5 px-3 font-bold text-slate-700 text-xs sticky left-0 bg-white z-10 border-r border-slate-100">
+              ${escapeHtml(learner.admNo)}
+            </td>
+            <td class="py-2.5 px-3 font-bold text-slate-900 text-xs sm:text-sm">
+              ${escapeHtml(learner.name)}
+            </td>
+            <td class="py-2.5 px-2 text-center text-xs font-bold text-slate-600">
+              ${escapeHtml(learner.gender)}
+            </td>
+          `;
+
+          cfg.subjects.forEach((subj) => {
+            const det = learner.subjectDetails[subj.key];
+            const valStr = det.score !== null ? det.score : '';
+            rowCells += `
+              <td class="py-2 px-2 text-center">
+                <div class="flex flex-col items-center gap-1">
+                  <input type="number" min="0" max="100" step="1"
+                    value="${valStr}"
+                    placeholder="--"
+                    onchange="updateLearnerScore('${learner.id}', '${subj.key}', this.value)"
+                    class="w-16 text-center font-bold text-sm rounded-lg border border-slate-300 py-1 px-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-slate-50 focus:bg-white" />
+                  <span id="badge-${learner.id}-${subj.key}"
+                    class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold border ${det.badgeClass}">
+                    ${det.level} ${det.points > 0 ? '(' + det.points + 'p)' : ''}
+                  </span>
+                </div>
+              </td>
+            `;
+          });
+
+          rowCells += `
+            <td id="totpts-${learner.id}" class="py-2.5 px-3 text-center font-extrabold text-slate-900 bg-blue-50/40">
+              ${learner.totalPoints} <span class="text-[10px] font-normal text-slate-500">/ ${learner.maxPossiblePoints}</span>
+            </td>
+            <td id="meanpts-${learner.id}" class="py-2.5 px-3 text-center font-extrabold text-blue-700 bg-blue-50/40">
+              ${learner.meanPoints.toFixed(2)}
+            </td>
+            <td id="overall-${learner.id}" class="py-2.5 px-3 text-center bg-blue-50/40">
+              <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-extrabold ${learner.overallRubric.badgeClass}">
+                ${learner.overallRubric.level}
+              </span>
+            </td>
+            <td class="py-2.5 px-3 text-center">
+              <div class="flex items-center justify-center gap-1">
+                <button onclick="viewSingleLearnerReport('${learner.id}')"
+                  class="p-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 transition cursor-pointer"
+                  title="View Learner Report Card">
+                  <i class="fa-solid fa-file-lines text-xs"></i>
+                </button>
+                <button onclick="deleteLearner('${learner.id}')"
+                  class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition cursor-pointer"
+                  title="Remove Learner">
+                  <i class="fa-solid fa-trash text-xs"></i>
+                </button>
+              </div>
+            </td>
+          `;
+
+          return `<tr class="hover:bg-slate-50/80 transition">${rowCells}</tr>`;
+        })
+        .join('');
+    }
+
+    /**
+     * 8. ADD, EDIT & DELETE LEARNER SCORES
+     */
+    function handleAddLearner(event) {
+      event.preventDefault();
+      const admInput = document.getElementById('new-adm-no');
+      const nameInput = document.getElementById('new-learner-name');
+      const genderInput = document.getElementById('new-learner-gender');
+
+      const admNo = admInput.value.trim();
+      const name = nameInput.value.trim();
+      const gender = genderInput.value;
+
+      if (!admNo || !name) return;
+
+      const bucket = getSessionBucketKey();
+      if (!appState.records[bucket]) {
+        appState.records[bucket] = [];
+      }
+
+      const newLearner = {
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        admNo,
+        name,
+        gender,
+        scores: {},
+      };
+
+      appState.records[bucket].push(newLearner);
+      saveStateToStorage();
+      updateSessionLabelsAndCounts();
+      renderMarksEntryTable();
+
+      admInput.value = '';
+      nameInput.value = '';
+      admInput.focus();
+
+      showToast(`Added ${name} (${admNo}) to ${GRADE_CONFIG[appState.activeGrade].name}`, 'success');
+    }
+
+    function updateLearnerScore(learnerId, subjectKey, rawValue) {
+      const bucket = getSessionBucketKey();
+      const list = appState.records[bucket] || [];
+      const learner = list.find((l) => l.id === learnerId);
+      if (!learner) return;
+
+      if (!learner.scores) learner.scores = {};
+
+      if (rawValue === '' || rawValue === null) {
+        delete learner.scores[subjectKey];
+      } else {
+        const clamped = Math.max(0, Math.min(100, Math.round(Number(rawValue))));
+        learner.scores[subjectKey] = clamped;
+      }
+
+      saveStateToStorage();
+      renderMarksEntryTable();
+    }
+
+    function deleteLearner(learnerId) {
+      const bucket = getSessionBucketKey();
+      const list = appState.records[bucket] || [];
+      const target = list.find((l) => l.id === learnerId);
+      appState.records[bucket] = list.filter((l) => l.id !== learnerId);
+
+      saveStateToStorage();
+      updateSessionLabelsAndCounts();
+      renderMarksEntryTable();
+      if (target) {
+        showToast(`Removed ${target.name}`, 'info');
+      }
+    }
+
+    function loadSampleLearnersForCurrentGrade() {
+      const bucket = getSessionBucketKey();
+      const existing = appState.records[bucket] || [];
+      const samples = generateSampleLearners(appState.activeGrade);
+      appState.records[bucket] = [...existing, ...samples];
+
+      saveStateToStorage();
+      updateSessionLabelsAndCounts();
+      renderMarksEntryTable();
+      showToast(`Loaded 5 demo learners into ${GRADE_CONFIG[appState.activeGrade].name}`, 'success');
+    }
+
+    function openClearConfirmModal() {
+      const cfg = GRADE_CONFIG[appState.activeGrade];
+      document.getElementById('confirm-modal-title').textContent = `Clear ${cfg.name} Records?`;
+      document.getElementById('confirm-modal-msg').textContent =
+        `Are you sure you want to clear all learner scores in ${cfg.name} for ${appState.year} (${appState.term} • ${appState.exam})?`;
+      const actionBtn = document.getElementById('confirm-modal-action-btn');
+      actionBtn.onclick = () => {
+        const bucket = getSessionBucketKey();
+        appState.records[bucket] = [];
+        saveStateToStorage();
+        updateSessionLabelsAndCounts();
+        renderMarksEntryTable();
+        closeConfirmModal();
+        showToast(`Cleared all records for ${cfg.name}`, 'info');
+      };
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+    }
+
+    /**
+     * 8B. BULK ADD LEARNERS PER CLASS (PASTE, GRID, CSV, & ROSTER COPY)
+     */
+    let bulkModalState = {
+      method: 'paste', // 'paste' | 'grid' | 'csv' | 'copy'
+      candidates: [], // Array of { admNo, name, gender }
+      gridRows: [], // Array of { admNo, name, gender }
+    };
+
+    function openBulkAddModal() {
+      const cfg = GRADE_CONFIG[appState.activeGrade];
+      if (!cfg) return;
+
+      const bucket = getSessionBucketKey();
+      const existingCount = (appState.records[bucket] || []).length;
+
+      document.getElementById('bulk-modal-grade-title').textContent = cfg.name;
+      document.getElementById('bulk-modal-session-subtitle').textContent =
+        `Session: ${appState.year} • ${appState.term} • ${appState.exam}`;
+      document.querySelectorAll('.bulk-grade-name-inline').forEach((el) => (el.textContent = cfg.name));
+
+      // Set smart default admission prefix & starting number
+      const schoolPrefix = cfg.hub === 'Junior School Hub' ? 'IVJ' : 'IVP';
+      document.getElementById('bulk-adm-prefix').value = `${schoolPrefix}/${appState.year}/${cfg.code}-`;
+      document.getElementById('bulk-adm-start').value = String(existingCount + 1);
+      document.getElementById('bulk-paste-textarea').value = '';
+      document.getElementById('bulk-csv-filename').textContent = 'No file selected yet (.csv, .txt)';
+
+      // Initialize 10 clean rows for Quick Row Builder Grid
+      bulkModalState.gridRows = Array.from({ length: 10 }, () => ({ admNo: '', name: '', gender: 'F' }));
+      renderBulkGridRows();
+
+      // Populate existing sessions dropdown for "Copy From Another Term"
+      populateBulkCopySources();
+
+      bulkModalState.candidates = [];
+      switchBulkMethod('paste');
+      refreshBulkPreviewTable();
+
+      document.getElementById('bulk-add-modal').classList.remove('hidden');
+    }
+
+    function closeBulkAddModal() {
+      document.getElementById('bulk-add-modal').classList.add('hidden');
+    }
+
+    function switchBulkMethod(method) {
+      bulkModalState.method = method;
+      const methods = ['paste', 'grid', 'csv', 'copy'];
+
+      methods.forEach((m) => {
+        const tabBtn = document.getElementById(`bulk-tab-${m}`);
+        const panel = document.getElementById(`bulk-panel-${m}`);
+        if (m === method) {
+          tabBtn.className =
+            'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition cursor-pointer bg-blue-600 text-white shadow-xs';
+          panel.classList.remove('hidden');
+        } else {
+          tabBtn.className =
+            'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition cursor-pointer bg-white text-slate-700 hover:bg-slate-200';
+          panel.classList.add('hidden');
+        }
+      });
+
+      if (method === 'paste') parseBulkPasteInput();
+      if (method === 'grid') syncCandidatesFromGrid();
+      if (method === 'copy') handleBulkCopySourceChange();
+      if (method === 'csv') {
+        bulkModalState.candidates = [];
+        refreshBulkPreviewTable();
+      }
+    }
+
+    function normalizeGenderToken(token, fallback = 'F') {
+      if (!token) return fallback;
+      const clean = token.trim().toUpperCase();
+      if (clean === 'M' || clean === 'MALE' || clean === 'BOY' || clean === 'B') return 'M';
+      if (clean === 'F' || clean === 'FEMALE' || clean === 'GIRL' || clean === 'G') return 'F';
+      return fallback;
+    }
+
+    function parseDelimitedLearnerLines(rawText) {
+      const prefix = document.getElementById('bulk-adm-prefix').value.trim() || `IVO/${appState.year}/`;
+      let seq = Math.max(1, parseInt(document.getElementById('bulk-adm-start').value, 10) || 1);
+      const defaultGender = document.getElementById('bulk-default-gender').value || 'F';
+
+      const lines = rawText
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter((l) => l.length > 0);
+
+      const parsed = [];
+
+      lines.forEach((line) => {
+        // Support Tab (Excel), Comma (CSV), Pipe, or Semicolon
+        let parts = line.includes('\t')
+          ? line.split('\t')
+          : line.includes(',')
+          ? line.split(',')
+          : line.includes('|')
+          ? line.split('|')
+          : line.includes(';')
+          ? line.split(';')
+          : [line];
+
+        parts = parts.map((p) => p.replace(/^["']|["']$/g, '').trim()).filter((p) => p.length > 0);
+        if (parts.length === 0) return;
+
+        // Skip header row if user pasted Excel/CSV column headers
+        const firstLower = parts[0].toLowerCase();
+        const secondLower = (parts[1] || '').toLowerCase();
+        if (
+          firstLower.includes('adm') ||
+          firstLower === 'no' ||
+          firstLower === 'learner name' ||
+          secondLower.includes('name')
+        ) {
+          return;
+        }
+
+        let admNo = '';
+        let name = '';
+        let gender = defaultGender;
+
+        if (parts.length === 1) {
+          // Only Full Name provided -> auto-generate Admission Number
+          admNo = `${prefix}${String(seq).padStart(3, '0')}`;
+          name = parts[0];
+          seq++;
+        } else if (parts.length === 2) {
+          // Could be [AdmNo, FullName] OR [FullName, Gender]
+          const secondUpper = parts[1].toUpperCase();
+          if (['M', 'F', 'MALE', 'FEMALE', 'BOY', 'GIRL'].includes(secondUpper)) {
+            admNo = `${prefix}${String(seq).padStart(3, '0')}`;
+            name = parts[0];
+            gender = normalizeGenderToken(parts[1], defaultGender);
+            seq++;
+          } else {
+            admNo = parts[0];
+            name = parts[1];
+          }
+        } else {
+          // 3 or more columns: [AdmNo, FullName, Gender]
+          admNo = parts[0];
+          name = parts[1];
+          gender = normalizeGenderToken(parts[2], defaultGender);
+        }
+
+        if (name) {
+          parsed.push({ admNo, name, gender });
+        }
+      });
+
+      return parsed;
+    }
+
+    function parseBulkPasteInput() {
+      const text = document.getElementById('bulk-paste-textarea').value;
+      bulkModalState.candidates = parseDelimitedLearnerLines(text);
+      refreshBulkPreviewTable();
+    }
+
+    function fillPasteExample() {
+      const prefix = document.getElementById('bulk-adm-prefix').value.trim() || 'IVP/2026/G1-';
+      const sample = [
+        `${prefix}010, Esther Kaluki Kavindu, F`,
+        `${prefix}011, Samuel Mutinda Ndeti, M`,
+        `${prefix}012, Ruth Mumbua Kilonzo, F`,
+        `Daniel Musyoki Wambua`,
+        `Beatrice Nduku Muli`,
+      ].join('\n');
+      document.getElementById('bulk-paste-textarea').value = sample;
+      parseBulkPasteInput();
+    }
+
+    function renderBulkGridRows() {
+      const tbody = document.getElementById('bulk-grid-tbody');
+      const prefix = document.getElementById('bulk-adm-prefix').value.trim();
+      const startNum = Math.max(1, parseInt(document.getElementById('bulk-adm-start').value, 10) || 1);
+
+      tbody.innerHTML = bulkModalState.gridRows
+        .map((row, idx) => {
+          const suggestedAdm = `${prefix}${String(startNum + idx).padStart(3, '0')}`;
+          return `
+            <tr class="bg-white">
+              <td class="py-1.5 px-3 text-center font-bold text-slate-400">${idx + 1}</td>
+              <td class="py-1.5 px-2">
+                <input type="text" value="${escapeHtml(row.admNo)}"
+                  placeholder="${escapeHtml(suggestedAdm)}"
+                  oninput="updateBulkGridCell(${idx}, 'admNo', this.value)"
+                  class="w-full rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </td>
+              <td class="py-1.5 px-2">
+                <input type="text" value="${escapeHtml(row.name)}"
+                  placeholder="Enter learner full name..."
+                  oninput="updateBulkGridCell(${idx}, 'name', this.value)"
+                  class="w-full rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </td>
+              <td class="py-1.5 px-2">
+                <select onchange="updateBulkGridCell(${idx}, 'gender', this.value)"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs font-bold bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="F" ${row.gender === 'F' ? 'selected' : ''}>Female (F)</option>
+                  <option value="M" ${row.gender === 'M' ? 'selected' : ''}>Male (M)</option>
+                </select>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function appendBulkGridRows(count = 5) {
+      for (let i = 0; i < count; i++) {
+        bulkModalState.gridRows.push({ admNo: '', name: '', gender: 'F' });
+      }
+      renderBulkGridRows();
+    }
+
+    function updateBulkGridCell(index, field, value) {
+      if (!bulkModalState.gridRows[index]) return;
+      bulkModalState.gridRows[index][field] = value;
+      syncCandidatesFromGrid();
+    }
+
+    function syncCandidatesFromGrid() {
+      const prefix = document.getElementById('bulk-adm-prefix').value.trim();
+      const startNum = Math.max(1, parseInt(document.getElementById('bulk-adm-start').value, 10) || 1);
+
+      const list = [];
+      bulkModalState.gridRows.forEach((row, idx) => {
+        const cleanName = row.name.trim();
+        if (!cleanName) return;
+        const cleanAdm = row.admNo.trim() || `${prefix}${String(startNum + idx).padStart(3, '0')}`;
+        list.push({
+          admNo: cleanAdm,
+          name: cleanName,
+          gender: row.gender || 'F',
+        });
+      });
+
+      bulkModalState.candidates = list;
+      refreshBulkPreviewTable();
+    }
+
+    function downloadBulkCSVTemplate() {
+      const cfg = GRADE_CONFIG[appState.activeGrade];
+      const prefix = cfg.hub === 'Junior School Hub' ? 'IVJ' : 'IVP';
+      const csvRows = [
+        'Admission No,Full Name,Gender',
+        `${prefix}/${appState.year}/${cfg.code}-001,Faith Mwende Mutua,F`,
+        `${prefix}/${appState.year}/${cfg.code}-002,Brian Kioko Musyoka,M`,
+        `${prefix}/${appState.year}/${cfg.code}-003,Mercy Ndanu Nzioka,F`,
+      ];
+      const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${getSafeFilePrefix()}_${cfg.name.replace(/\s+/g, '_')}_Bulk_Learners_Template.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Sample CSV template downloaded!', 'info');
+    }
+
+    function handleBulkCSVUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      document.getElementById('bulk-csv-filename').textContent = `Selected: ${file.name}`;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const content = e.target.result || '';
+        bulkModalState.candidates = parseDelimitedLearnerLines(content);
+        refreshBulkPreviewTable();
+        showToast(`Parsed ${bulkModalState.candidates.length} learners from ${file.name}`, 'success');
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function populateBulkCopySources() {
+      const select = document.getElementById('bulk-copy-source-select');
+      const currentBucket = getSessionBucketKey();
+      const options = [];
+
+      Object.keys(appState.records).forEach((bucketKey) => {
+        if (bucketKey === currentBucket) return;
+        const learners = appState.records[bucketKey] || [];
+        if (learners.length === 0) return;
+
+        const [yr, trm, exm, gCode] = bucketKey.split('__');
+        const gName = GRADE_CONFIG[gCode] ? GRADE_CONFIG[gCode].name : gCode;
+        // Prioritize same grade at top
+        options.push({
+          bucketKey,
+          isSameGrade: gCode === appState.activeGrade,
+          label: `${gName} — ${yr} • ${trm} • ${exm} (${learners.length} learners)`,
+        });
+      });
+
+      options.sort((a, b) => Number(b.isSameGrade) - Number(a.isSameGrade));
+
+      if (options.length === 0) {
+        select.innerHTML = `<option value="">No other class rosters found in storage yet</option>`;
+      } else {
+        select.innerHTML =
+          `<option value="">-- Choose a class roster to copy --</option>` +
+          options.map((o) => `<option value="${o.bucketKey}">${escapeHtml(o.label)}</option>`).join('');
+      }
+    }
+
+    function handleBulkCopySourceChange() {
+      const sourceBucket = document.getElementById('bulk-copy-source-select').value;
+      if (!sourceBucket || !appState.records[sourceBucket]) {
+        bulkModalState.candidates = [];
+        refreshBulkPreviewTable();
+        return;
+      }
+
+      const sourceLearners = appState.records[sourceBucket] || [];
+      bulkModalState.candidates = sourceLearners.map((l) => ({
+        admNo: l.admNo,
+        name: l.name,
+        gender: l.gender || 'F',
+      }));
+      refreshBulkPreviewTable();
+    }
+
+    function removeBulkCandidateAt(index) {
+      bulkModalState.candidates.splice(index, 1);
+      refreshBulkPreviewTable();
+    }
+
+    function refreshBulkPreviewTable() {
+      const tbody = document.getElementById('bulk-preview-tbody');
+      const badge = document.getElementById('bulk-preview-count-badge');
+      const note = document.getElementById('bulk-summary-note');
+      const confirmBtn = document.getElementById('bulk-confirm-import-btn');
+      const confirmBtnText = document.getElementById('bulk-confirm-btn-text');
+      const dupMode = document.getElementById('bulk-duplicate-mode').value;
+
+      const bucket = getSessionBucketKey();
+      const existingList = appState.records[bucket] || [];
+      const existingAdmSet = new Set(existingList.map((l) => l.admNo.trim().toLowerCase()));
+
+      const candidates = bulkModalState.candidates;
+      badge.textContent = `${candidates.length} ${candidates.length === 1 ? 'Learner' : 'Learners'}`;
+
+      if (candidates.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-6 text-center text-slate-400 font-medium">
+              Enter, paste, or upload learners above to preview before importing.
+            </td>
+          </tr>
+        `;
+        confirmBtn.disabled = true;
+        confirmBtnText.textContent = 'Import 0 Learners';
+        note.textContent = 'No learners queued yet.';
+        return;
+      }
+
+      let actionableCount = 0;
+      let duplicateCount = 0;
+
+      tbody.innerHTML = candidates
+        .map((c, idx) => {
+          const isDup = existingAdmSet.has(c.admNo.trim().toLowerCase());
+          if (isDup) {
+            duplicateCount++;
+            if (dupMode === 'overwrite') actionableCount++;
+          } else {
+            actionableCount++;
+          }
+
+          const statusHtml = isDup
+            ? dupMode === 'skip'
+              ? `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">Duplicate (Will Skip)</span>`
+              : `<span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold text-[10px]">Exists (Will Update)</span>`
+            : `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">New Learner</span>`;
+
+          return `
+            <tr class="${isDup && dupMode === 'skip' ? 'bg-amber-50/50 text-slate-400' : 'bg-white'}">
+              <td class="py-2 px-3 text-center font-semibold">${idx + 1}</td>
+              <td class="py-2 px-3 font-bold">${escapeHtml(c.admNo)}</td>
+              <td class="py-2 px-3 font-bold text-slate-900">${escapeHtml(c.name)}</td>
+              <td class="py-2 px-3 text-center font-bold">${escapeHtml(c.gender)}</td>
+              <td class="py-2 px-3 text-center">${statusHtml}</td>
+              <td class="py-2 px-3 text-center">
+                <button type="button" onclick="removeBulkCandidateAt(${idx})"
+                  class="text-rose-500 hover:text-rose-700 p-1 cursor-pointer" title="Remove row">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      confirmBtn.disabled = actionableCount === 0;
+      confirmBtnText.textContent = `Import ${actionableCount} ${actionableCount === 1 ? 'Learner' : 'Learners'}`;
+      note.textContent =
+        duplicateCount > 0
+          ? `${actionableCount} ready to import (${duplicateCount} existing Adm No. detected).`
+          : `${actionableCount} new learners ready to add to ${GRADE_CONFIG[appState.activeGrade].name}.`;
+    }
+
+    function commitBulkImportLearners() {
+      const cfg = GRADE_CONFIG[appState.activeGrade];
+      const bucket = getSessionBucketKey();
+      if (!appState.records[bucket]) {
+        appState.records[bucket] = [];
+      }
+
+      const dupMode = document.getElementById('bulk-duplicate-mode').value;
+      const list = appState.records[bucket];
+
+      let addedCount = 0;
+      let updatedCount = 0;
+      let skippedCount = 0;
+
+      bulkModalState.candidates.forEach((cand, idx) => {
+        const cleanAdm = cand.admNo.trim();
+        const cleanName = cand.name.trim();
+        if (!cleanName) return;
+
+        const existingIndex = list.findIndex(
+          (l) => l.admNo.trim().toLowerCase() === cleanAdm.toLowerCase()
+        );
+
+        if (existingIndex !== -1) {
+          if (dupMode === 'overwrite') {
+            list[existingIndex].name = cleanName;
+            list[existingIndex].gender = cand.gender || list[existingIndex].gender;
+            updatedCount++;
+          } else {
+            skippedCount++;
+          }
+        } else {
+          list.push({
+            id: `${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 7)}`,
+            admNo: cleanAdm,
+            name: cleanName,
+            gender: cand.gender || 'F',
+            scores: {},
+          });
+          addedCount++;
+        }
+      });
+
+      saveStateToStorage();
+      updateSessionLabelsAndCounts();
+      renderMarksEntryTable();
+      closeBulkAddModal();
+
+      const summaryParts = [];
+      if (addedCount > 0) summaryParts.push(`${addedCount} added`);
+      if (updatedCount > 0) summaryParts.push(`${updatedCount} updated`);
+      if (skippedCount > 0) summaryParts.push(`${skippedCount} skipped`);
+
+      showToast(`${cfg.name} Bulk Import: ${summaryParts.join(', ')}.`, 'success');
+    }
+
+    /**
+     * 9. RENDER MERIT LIST (TAB 2)
+     */
+    function renderMeritList() {
+      const cfg = GRADE_CONFIG[appState.activeGrade];
+      const { meritOrder } = getComputedLearnersForCurrentGrade();
+
+      renderSchoolNameDisplays();
+      document.getElementById('merit-header-hub').textContent = cfg.hub.toUpperCase();
+      document.getElementById('merit-header-grade').textContent = `${cfg.name.toUpperCase()} (${cfg.section.toUpperCase()})`;
+      document.getElementById('merit-header-session').textContent =
+        `${appState.year} • ${appState.term.toUpperCase()} • ${appState.exam.toUpperCase()}`;
+
+      const thead = document.getElementById('merit-table-head');
+      let headHtml = `
+        <tr>
+          <th class="py-3 px-2.5 border border-slate-600 text-center">Pos</th>
+          <th class="py-3 px-2.5 border border-slate-600">Adm No.</th>
+          <th class="py-3 px-2.5 border border-slate-600">Learner Name</th>
+          <th class="py-3 px-2 border border-slate-600 text-center">Sex</th>
+      `;
+      cfg.subjects.forEach((subj) => {
+        headHtml += `<th class="py-3 px-2 border border-slate-600 text-center">${subj.short}</th>`;
+      });
+      headHtml += `
+          <th class="py-3 px-2.5 border border-slate-600 text-center">Total Marks</th>
+          <th class="py-3 px-2.5 border border-slate-600 text-center">Mean %</th>
+          <th class="py-3 px-2.5 border border-slate-600 text-center bg-amber-500 text-slate-950">Total Pts</th>
+          <th class="py-3 px-2.5 border border-slate-600 text-center">Mean Pts</th>
+          <th class="py-3 px-2.5 border border-slate-600 text-center">Level</th>
+        </tr>
+      `;
+      thead.innerHTML = headHtml;
+
+      const tbody = document.getElementById('merit-table-body');
+      if (meritOrder.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="${cfg.subjects.length + 9}" class="py-10 text-center text-slate-500 font-semibold">
+              No learners available to rank. Switch to "1. Marks Entry" to add learners first.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = meritOrder
+        .map((learner) => {
+          const isTop3 = learner.rank <= 3;
+          const rankBadge =
+            learner.rank === 1
+              ? 'bg-amber-400 text-slate-950 font-extrabold'
+              : learner.rank === 2
+              ? 'bg-slate-300 text-slate-900 font-extrabold'
+              : learner.rank === 3
+              ? 'bg-orange-300 text-slate-950 font-extrabold'
+              : 'bg-slate-100 text-slate-800 font-bold';
+
+          let cells = `
+            <td class="py-2 px-2.5 border border-slate-300 text-center">
+              <span class="inline-block w-7 h-7 leading-7 rounded-full text-xs ${rankBadge}">${learner.rank}</span>
+            </td>
+            <td class="py-2 px-2.5 border border-slate-300 font-semibold text-xs">${escapeHtml(learner.admNo)}</td>
+            <td class="py-2 px-2.5 border border-slate-300 font-bold text-slate-900">${escapeHtml(learner.name)}</td>
+            <td class="py-2 px-2 border border-slate-300 text-center font-semibold">${escapeHtml(learner.gender)}</td>
+          `;
+
+          cfg.subjects.forEach((subj) => {
+            const det = learner.subjectDetails[subj.key];
+            cells += `
+              <td class="py-2 px-2 border border-slate-300 text-center">
+                <span class="font-bold text-slate-900">${det.score !== null ? det.score : '-'}</span>
+                <span class="block text-[10px] font-extrabold text-slate-600">${det.level !== '-' ? det.level + ' (' + det.points + ')' : '-'}</span>
+              </td>
+            `;
+          });
+
+          cells += `
+            <td class="py-2 px-2.5 border border-slate-300 text-center font-bold">
+              ${learner.totalMarks}/${learner.maxPossibleMarks}
+            </td>
+            <td class="py-2 px-2.5 border border-slate-300 text-center font-semibold">
+              ${learner.meanScore.toFixed(1)}%
+            </td>
+            <td class="py-2 px-2.5 border border-slate-300 text-center font-extrabold text-base bg-amber-50 text-slate-950">
+              ${learner.totalPoints}
+            </td>
+            <td class="py-2 px-2.5 border border-slate-300 text-center font-bold text-blue-800">
+              ${learner.meanPoints.toFixed(2)}
+            </td>
+            <td class="py-2 px-2.5 border border-slate-300 text-center">
+              <span class="inline-block px-2 py-0.5 rounded text-xs font-extrabold ${learner.overallRubric.badgeClass}">
+                ${learner.overallRubric.level}
+              </span>
+            </td>
+          `;
+
+          return `<tr class="${isTop3 ? 'bg-amber-50/30' : 'bg-white'}">${cells}</tr>`;
+        })
+        .join('');
+
+      renderMeritAnalysis(cfg, meritOrder);
+    }
+
+    /**
+     * 9B. RENDER CBA OVERALL & GENERAL PERFORMANCE ANALYSIS BELOW MERIT LIST
+     */
+    function renderMeritAnalysis(cfg, meritOrder) {
+      const section = document.getElementById('merit-analysis-section');
+      if (!section) return;
+
+      const kpiContainer = document.getElementById('analysis-kpi-cards');
+      const distContainer = document.getElementById('analysis-rubric-distribution');
+      const subjectTbody = document.getElementById('analysis-subject-tbody');
+      const narrativeBox = document.getElementById('analysis-narrative-box');
+      const overallBadge = document.getElementById('analysis-overall-badge');
+      const totalAssessedLabel = document.getElementById('analysis-total-assessed-label');
+
+      if (!meritOrder || meritOrder.length === 0) {
+        overallBadge.className =
+          'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-600 border border-slate-300';
+        overallBadge.textContent = 'Class Mean Level: N/A';
+        totalAssessedLabel.textContent = '0 Learners';
+        kpiContainer.innerHTML = '';
+        distContainer.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">No learner records available for CBA analysis.</p>`;
+        subjectTbody.innerHTML = `<tr><td colspan="6" class="py-4 text-center text-slate-400">No subject data yet.</td></tr>`;
+        narrativeBox.innerHTML = `<strong>Analysis Summary:</strong> Register learners and enter scores under <em>1. Marks Entry</em> to generate automatic CBA performance insights.`;
+        return;
+      }
+
+      const totalLearners = meritOrder.length;
+      const assessedLearners = meritOrder.filter((l) => l.assessedCount > 0);
+      const countForAvg = assessedLearners.length || totalLearners;
+      const maxPts = getMaxRubricPoints();
+
+      // Class-wide averages
+      const classMeanScore =
+        assessedLearners.reduce((sum, l) => sum + l.meanScore, 0) / countForAvg;
+      const classMeanPoints =
+        assessedLearners.reduce((sum, l) => sum + l.meanPoints, 0) / countForAvg;
+      const classOverallLevel = evaluateOverallMeanPoints(classMeanPoints);
+
+      // Gender breakdown
+      const females = assessedLearners.filter((l) => l.gender === 'F');
+      const males = assessedLearners.filter((l) => l.gender === 'M');
+      const femaleMeanPts =
+        females.length > 0
+          ? (females.reduce((s, l) => s + l.meanPoints, 0) / females.length).toFixed(2)
+          : '—';
+      const maleMeanPts =
+        males.length > 0
+          ? (males.reduce((s, l) => s + l.meanPoints, 0) / males.length).toFixed(2)
+          : '—';
+
+      // Competency Benchmark Rate (Learners at EE or ME levels)
+      const competentCount = assessedLearners.filter((l) => {
+        const lvl = String(l.overallRubric.level || '').toUpperCase();
+        return lvl.startsWith('EE') || lvl.startsWith('ME');
+      }).length;
+      const competencyRate =
+        assessedLearners.length > 0
+          ? Math.round((competentCount / assessedLearners.length) * 100)
+          : 0;
+
+      const topLearner = meritOrder[0];
+
+      // Update Top Overall Badge
+      overallBadge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-extrabold border ${classOverallLevel.badgeClass}`;
+      overallBadge.textContent = `Class Mean Level: ${classOverallLevel.level} (${classMeanPoints.toFixed(2)} / ${maxPts} pts)`;
+      totalAssessedLabel.textContent = `${assessedLearners.length} of ${totalLearners} Assessed`;
+
+      // 1. Render 4 KPI Cards
+      kpiContainer.innerHTML = `
+        <div class="rounded-2xl border border-slate-300 bg-slate-50 p-3.5">
+          <div class="text-[11px] font-bold uppercase text-slate-500">Class Mean Points</div>
+          <div class="text-xl font-extrabold text-blue-900 mt-0.5">
+            ${classMeanPoints.toFixed(2)} <span class="text-xs font-semibold text-slate-500">/ ${maxPts.toFixed(2)}</span>
+          </div>
+          <div class="text-[11px] font-semibold text-slate-600 mt-1">
+            Mean Score: <strong>${classMeanScore.toFixed(1)}%</strong>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-300 bg-slate-50 p-3.5">
+          <div class="text-[11px] font-bold uppercase text-slate-500">Competency Mastery (EE + ME)</div>
+          <div class="text-xl font-extrabold text-emerald-700 mt-0.5">
+            ${competencyRate}%
+          </div>
+          <div class="text-[11px] font-semibold text-slate-600 mt-1">
+            <strong>${competentCount}</strong> of ${assessedLearners.length} meeting/exceeding
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-300 bg-slate-50 p-3.5">
+          <div class="text-[11px] font-bold uppercase text-slate-500">Gender Mean Points</div>
+          <div class="text-sm font-extrabold text-slate-900 mt-1 flex items-center gap-3">
+            <span>Girls (${females.length}): <strong class="text-blue-700">${femaleMeanPts}</strong></span>
+            <span>Boys (${males.length}): <strong class="text-indigo-700">${maleMeanPts}</strong></span>
+          </div>
+          <div class="text-[11px] font-semibold text-slate-600 mt-1.5">
+            Total Enrolled: <strong>${totalLearners}</strong> Learners
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-300 bg-amber-50/60 p-3.5">
+          <div class="text-[11px] font-bold uppercase text-amber-800">Top Ranked Learner</div>
+          <div class="text-sm font-extrabold text-slate-950 mt-0.5 truncate" title="${escapeHtml(topLearner.name)}">
+            ${escapeHtml(topLearner.name)}
+          </div>
+          <div class="text-[11px] font-bold text-amber-900 mt-1">
+            ${topLearner.totalPoints} Pts (${topLearner.meanPoints.toFixed(2)} • ${topLearner.overallRubric.level})
+          </div>
+        </div>
+      `;
+
+      // 2. Render Rubric Level Distribution Bars
+      const sortedBands = getSortedRubricBands();
+      const levelCounts = {};
+      sortedBands.forEach((b) => (levelCounts[b.level] = 0));
+
+      assessedLearners.forEach((l) => {
+        const lvl = l.overallRubric.level;
+        if (levelCounts[lvl] !== undefined) {
+          levelCounts[lvl] += 1;
+        }
+      });
+
+      distContainer.innerHTML = sortedBands
+        .map((band) => {
+          const count = levelCounts[band.level] || 0;
+          const pct = assessedLearners.length > 0 ? Math.round((count / assessedLearners.length) * 100) : 0;
+          const theme = RUBRIC_COLOR_THEMES[band.color] || RUBRIC_COLOR_THEMES.blue;
+
+          return `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs">
+                <div class="flex items-center gap-1.5">
+                  <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-extrabold ${theme.pillClass}">
+                    ${escapeHtml(band.level)}
+                  </span>
+                  <span class="font-semibold text-slate-700">${escapeHtml(band.descriptor)}</span>
+                </div>
+                <span class="font-extrabold text-slate-900">${count} <span class="text-slate-500 font-semibold">(${pct}%)</span></span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                <div class="h-full rounded-full ${theme.pillClass}" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      // 3. Render Learning Area (Subject) Performance Ranking Table
+      const subjectStats = cfg.subjects.map((subj) => {
+        let sumScore = 0;
+        let sumPts = 0;
+        let entries = 0;
+        let eeMeEntries = 0;
+
+        meritOrder.forEach((l) => {
+          const det = l.subjectDetails[subj.key];
+          if (det && det.score !== null) {
+            sumScore += det.score;
+            sumPts += det.points;
+            entries += 1;
+            const upperLvl = String(det.level || '').toUpperCase();
+            if (upperLvl.startsWith('EE') || upperLvl.startsWith('ME')) {
+              eeMeEntries += 1;
+            }
+          }
+        });
+
+        const meanPct = entries > 0 ? sumScore / entries : 0;
+        const meanPts = entries > 0 ? sumPts / entries : 0;
+        const evalLevel = entries > 0 ? evaluateOverallMeanPoints(meanPts) : { level: '-', badgeClass: 'bg-slate-100 text-slate-500' };
+        const passPct = entries > 0 ? Math.round((eeMeEntries / entries) * 100) : 0;
+
+        return {
+          name: subj.name,
+          short: subj.short,
+          entries,
+          meanPct,
+          meanPts,
+          evalLevel,
+          passPct,
+        };
+      });
+
+      subjectStats.sort((a, b) => b.meanPts - a.meanPts || b.meanPct - a.meanPct);
+
+      subjectTbody.innerHTML = subjectStats
+        .map(
+          (st, idx) => `
+            <tr class="${idx === 0 && st.entries > 0 ? 'bg-emerald-50/40' : 'bg-white'}">
+              <td class="py-2 px-3 text-center font-bold text-slate-500">${idx + 1}</td>
+              <td class="py-2 px-3 font-bold text-slate-900">${escapeHtml(st.name)}</td>
+              <td class="py-2 px-3 text-center font-semibold text-slate-700">${st.entries > 0 ? st.meanPct.toFixed(1) + '%' : '—'}</td>
+              <td class="py-2 px-3 text-center font-extrabold text-blue-800">${st.entries > 0 ? st.meanPts.toFixed(2) : '—'}</td>
+              <td class="py-2 px-3 text-center">
+                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold ${st.evalLevel.badgeClass}">
+                  ${st.evalLevel.level}
+                </span>
+              </td>
+              <td class="py-2 px-3 text-center font-bold text-slate-800">${st.entries > 0 ? st.passPct + '%' : '—'}</td>
+            </tr>
+          `
+        )
+        .join('');
+
+      // 4. Auto-Generated General Analytical Summary Note
+      const assessedSubjects = subjectStats.filter((s) => s.entries > 0);
+      const bestSubject = assessedSubjects[0];
+      const lowestSubject = assessedSubjects[assessedSubjects.length - 1];
+      const supportNeededCount = assessedLearners.filter((l) => {
+        const lvl = String(l.overallRubric.level || '').toUpperCase();
+        return lvl.startsWith('AE') || lvl.startsWith('BE');
+      }).length;
+
+      let narrativeHtml = `<strong>General CBA Performance Remarks (${escapeHtml(cfg.name)} — ${escapeHtml(appState.term)}, ${appState.year}):</strong> `;
+      narrativeHtml += `Out of <strong>${assessedLearners.length}</strong> assessed learner(s), the class achieved an overall mean of <strong>${classMeanPoints.toFixed(2)} / ${maxPts} points</strong> (<strong>${classMeanScore.toFixed(1)}%</strong>), placing the class at level <strong>${classOverallLevel.level} (${classOverallLevel.descriptor})</strong>. `;
+      narrativeHtml += `<strong>${competentCount} learner(s) (${competencyRate}%)</strong> are meeting or exceeding curriculum expectations (EE/ME bands)`;
+
+      if (supportNeededCount > 0) {
+        narrativeHtml += `, while <strong>${supportNeededCount} learner(s)</strong> fall under Approaching/Below Expectations (AE/BE bands) and are recommended for targeted remedial intervention. `;
+      } else {
+        narrativeHtml += `. `;
+      }
+
+      if (bestSubject && lowestSubject && assessedSubjects.length > 1) {
+        narrativeHtml += `Across learning areas, <strong>${escapeHtml(bestSubject.name)}</strong> led with a mean of <strong>${bestSubject.meanPts.toFixed(2)} pts (${bestSubject.evalLevel.level})</strong>, whereas <strong>${escapeHtml(lowestSubject.name)}</strong> recorded the lowest mean at <strong>${lowestSubject.meanPts.toFixed(2)} pts (${lowestSubject.evalLevel.level})</strong>.`;
+      }
+
+      narrativeBox.innerHTML = narrativeHtml;
+    }
+
+    /**
+     * 10. RENDER INDIVIDUAL & BULK REPORT CARDS (TAB 3)
+     */
+    function viewSingleLearnerReport(learnerId) {
+      switchWorkspaceTab('reports');
+      const select = document.getElementById('report-learner-select');
+      select.value = learnerId;
+      renderReportCards();
+    }
+
+    function populateReportLearnerDropdown() {
+      const select = document.getElementById('report-learner-select');
+      const currentVal = select.value;
+      const { meritOrder } = getComputedLearnersForCurrentGrade();
+
+      select.innerHTML = `<option value="ALL">All Learners in Class (${meritOrder.length} Report Cards)</option>`;
+      meritOrder.forEach((l) => {
+        const opt = document.createElement('option');
+        opt.value = l.id;
+        opt.textContent = `Pos #${l.rank} — ${l.name} (${l.admNo})`;
+        select.appendChild(opt);
+      });
+
+      if (currentVal && (currentVal === 'ALL' || meritOrder.some((l) => l.id === currentVal))) {
+        select.value = currentVal;
+      } else {
+        select.value = 'ALL';
+      }
+    }
+
+    function renderReportCards() {
+      const cfg = GRADE_CONFIG[appState.activeGrade];
+      const { meritOrder, totalInClass } = getComputedLearnersForCurrentGrade();
+      const selectedId = document.getElementById('report-learner-select').value;
+      const container = document.getElementById('report-cards-container');
+      const maxBandPts = getMaxRubricPoints();
+      const sortedBands = getSortedRubricBands();
+      const topBand = sortedBands[0] || { level: 'EE1', points: 8 };
+      const bottomBand = sortedBands[sortedBands.length - 1] || { level: 'BE2', points: 1 };
+
+      const rubricKeyGridHtml = sortedBands
+        .map(
+          (b) =>
+            `<div><strong>${escapeHtml(b.level)} (${b.min}–${b.max}%):</strong> ${b.points} ${Number(b.points) === 1 ? 'Pt' : 'Pts'} — ${escapeHtml(b.descriptor)}</div>`
+        )
+        .join('');
+
+      if (meritOrder.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-10 text-center border border-slate-200 text-slate-500">
+            <i class="fa-solid fa-file-circle-question text-4xl text-slate-300 mb-3"></i>
+            <p class="font-bold text-slate-700">No Report Cards to Generate</p>
+            <p class="text-xs mt-1">Please add learners and enter marks under <strong>"1. Marks Entry"</strong> first.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const targetLearners =
+        selectedId === 'ALL' ? meritOrder : meritOrder.filter((l) => l.id === selectedId);
+
+      container.innerHTML = targetLearners
+        .map((learner) => {
+          const subjectRows = cfg.subjects
+            .map((subj, index) => {
+              const det = learner.subjectDetails[subj.key];
+              return `
+                <tr class="border-b border-slate-300">
+                  <td class="py-2 px-3 border-r border-slate-300 text-center font-semibold text-slate-600">${index + 1}</td>
+                  <td class="py-2 px-3 border-r border-slate-300 font-bold text-slate-900">${escapeHtml(subj.name)}</td>
+                  <td class="py-2 px-3 border-r border-slate-300 text-center font-extrabold text-slate-900">
+                    ${det.score !== null ? det.score + '%' : '-'}
+                  </td>
+                  <td class="py-2 px-3 border-r border-slate-300 text-center">
+                    <span class="inline-block px-2.5 py-0.5 rounded text-xs font-extrabold border ${det.badgeClass}">
+                      ${det.level}
+                    </span>
+                  </td>
+                  <td class="py-2 px-3 border-r border-slate-300 text-center font-extrabold text-slate-900">
+                    ${det.points > 0 ? det.points + ' / ' + maxBandPts : '-'}
+                  </td>
+                  <td class="py-2 px-3 text-xs text-slate-700 italic">
+                    ${det.remark}
+                  </td>
+                </tr>
+              `;
+            })
+            .join('');
+
+          const teacherRemark = getClassTeacherAutoRemark(learner.overallRubric.level, learner.name);
+          const headRemark = getHeadTeacherAutoRemark(learner.overallRubric.level);
+
+          return `
+            <article class="report-card-sheet bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-slate-800 max-w-4xl mx-auto">
+              <!-- Official School Letterhead -->
+              <div class="rc-header flex flex-col sm:flex-row items-center justify-between gap-4 border-b-2 border-slate-900 pb-4">
+                <div class="flex items-center gap-4 text-center sm:text-left">
+                  <div class="rc-logo w-16 h-16 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center shrink-0 mx-auto sm:mx-0">
+                    <i class="fa-solid fa-graduation-cap text-3xl"></i>
+                  </div>
+                  <div>
+                    <h2 class="rc-school-name text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-slate-950">
+                      ${escapeHtml(appState.schoolName)}
+                    </h2>
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-600">
+                      ${escapeHtml(cfg.hub)} • ${escapeHtml(cfg.section)}
+                    </p>
+                    <p class="text-xs font-semibold text-blue-800 mt-0.5">
+                      ULTIMATE CBA CURRICULUM • LEARNER PROGRESS REPORT CARD
+                    </p>
+                  </div>
+                </div>
+                <div class="text-center sm:text-right bg-slate-100 px-4 py-2 rounded-2xl border border-slate-300 shrink-0">
+                  <div class="text-[11px] font-bold uppercase text-slate-500">Academic Year</div>
+                  <div class="text-lg font-extrabold text-slate-950">${appState.year}</div>
+                  <div class="text-xs font-bold text-slate-700">${appState.term}</div>
+                </div>
+              </div>
+
+              <!-- Learner Biodata & Ranking Strip -->
+              <div class="rc-biodata grid grid-cols-2 sm:grid-cols-4 gap-3 my-4 p-4 rounded-2xl bg-slate-50 border border-slate-300 text-xs sm:text-sm">
+                <div class="col-span-2">
+                  <span class="text-[11px] font-bold uppercase text-slate-500 block">Learner Full Name</span>
+                  <span class="font-extrabold text-slate-950 text-base">${escapeHtml(learner.name)}</span>
+                </div>
+                <div>
+                  <span class="text-[11px] font-bold uppercase text-slate-500 block">Admission / UPI No.</span>
+                  <span class="font-bold text-slate-900">${escapeHtml(learner.admNo)}</span>
+                </div>
+                <div>
+                  <span class="text-[11px] font-bold uppercase text-slate-500 block">Grade / Gender</span>
+                  <span class="font-bold text-slate-900">${cfg.name} (${learner.gender === 'F' ? 'Female' : 'Male'})</span>
+                </div>
+                <div class="col-span-2">
+                  <span class="text-[11px] font-bold uppercase text-slate-500 block">Assessment Session</span>
+                  <span class="font-bold text-slate-900">${appState.exam}</span>
+                </div>
+                <div>
+                  <span class="text-[11px] font-bold uppercase text-slate-500 block">Class Position</span>
+                  <span class="font-extrabold text-blue-800 text-base">#${learner.rank} <span class="text-xs font-semibold text-slate-600">out of ${totalInClass}</span></span>
+                </div>
+                <div>
+                  <span class="text-[11px] font-bold uppercase text-slate-500 block">Overall CBA Level</span>
+                  <span class="inline-block px-2.5 py-0.5 rounded font-extrabold text-xs ${learner.overallRubric.badgeClass}">
+                    ${learner.overallRubric.level} — ${learner.overallRubric.descriptor}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Learning Areas Performance Table -->
+              <div class="rc-table-wrap overflow-x-auto">
+                <table class="rc-table w-full text-left border-collapse border border-slate-400 text-xs sm:text-sm">
+                  <thead class="bg-slate-900 text-white uppercase text-xs">
+                    <tr>
+                      <th class="py-2.5 px-3 border-r border-slate-700 text-center w-10">#</th>
+                      <th class="py-2.5 px-3 border-r border-slate-700">Learning Area / Subject</th>
+                      <th class="py-2.5 px-3 border-r border-slate-700 text-center">Score (%)</th>
+                      <th class="py-2.5 px-3 border-r border-slate-700 text-center">CBA Level</th>
+                      <th class="py-2.5 px-3 border-r border-slate-700 text-center">Points</th>
+                      <th class="py-2.5 px-3">Facilitator Remarks</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${subjectRows}
+                  </tbody>
+                  <tfoot class="bg-slate-100 font-extrabold text-slate-950 border-t-2 border-slate-800">
+                    <tr>
+                      <td colspan="2" class="py-2.5 px-3 border-r border-slate-300 text-right uppercase text-xs">
+                        Summary Totals &amp; Averages:
+                      </td>
+                      <td class="py-2.5 px-3 border-r border-slate-300 text-center">
+                        ${learner.totalMarks} / ${learner.maxPossibleMarks}
+                        <span class="block text-[10px] font-semibold text-slate-600">(Mean: ${learner.meanScore.toFixed(1)}%)</span>
+                      </td>
+                      <td class="py-2.5 px-3 border-r border-slate-300 text-center">
+                        <span class="inline-block px-2.5 py-0.5 rounded text-xs font-extrabold ${learner.overallRubric.badgeClass}">
+                          ${learner.overallRubric.level}
+                        </span>
+                      </td>
+                      <td class="py-2.5 px-3 border-r border-slate-300 text-center text-blue-900">
+                        ${learner.totalPoints} / ${learner.maxPossiblePoints}
+                        <span class="block text-[10px] font-semibold text-slate-600">(Mean: ${learner.meanPoints.toFixed(2)})</span>
+                      </td>
+                      <td class="py-2.5 px-3 text-xs font-bold text-slate-800">
+                        ${learner.overallRubric.descriptor}
+                      </td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+
+              <!-- 8-Level CBA Key Reference Strip -->
+              <div class="rc-rubric-key mt-4 p-3 rounded-xl bg-slate-50 border border-slate-300 text-[10px] sm:text-[11px]">
+                <div class="font-extrabold uppercase text-slate-700 mb-1">CBA ${sortedBands.length}-Level Awarding Scale (${escapeHtml(topBand.level)} = ${topBand.points} Points to ${escapeHtml(bottomBand.level)} = ${bottomBand.points} Point${Number(bottomBand.points) === 1 ? '' : 's'}):</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-slate-700 font-medium">
+                  ${rubricKeyGridHtml}
+                </div>
+              </div>
+
+              <!-- Official Remarks & Sign-off Section -->
+              <div class="rc-remarks-grid grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 text-xs">
+                <div class="rc-remark-box p-3.5 rounded-2xl border border-slate-300 space-y-2">
+                  <div class="font-extrabold uppercase text-slate-800">Class Facilitator's Remarks:</div>
+                  <p class="rc-remark-text text-slate-700 italic min-h-[34px]">"${teacherRemark}"</p>
+                  <div class="rc-sign-line pt-3 border-t border-dashed border-slate-400 flex justify-between text-[11px] font-semibold text-slate-600">
+                    <span>Sign: ______________________</span>
+                    <span>Date: ______________</span>
+                  </div>
+                </div>
+
+                <div class="rc-remark-box p-3.5 rounded-2xl border border-slate-300 space-y-2">
+                  <div class="font-extrabold uppercase text-slate-800">Head of Institution's Remarks:</div>
+                  <p class="rc-remark-text text-slate-700 italic min-h-[34px]">"${headRemark}"</p>
+                  <div class="rc-sign-line pt-3 border-t border-dashed border-slate-400 flex justify-between text-[11px] font-semibold text-slate-600">
+                    <span>Sign &amp; Stamp: _______________</span>
+                    <span>Date: ______________</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function renderSchoolNameDisplays() {
+      const name = (appState.schoolName || DEFAULT_SCHOOL_NAME).trim();
+      const upperName = name.toUpperCase();
+
+      document.title = `${name} — ULTIMATE CBA Merit & Report Card System`;
+
+      const headerEl = document.getElementById('header-school-name');
+      if (headerEl) headerEl.textContent = upperName;
+
+      const meritTitleEl = document.getElementById('merit-school-title');
+      if (meritTitleEl) meritTitleEl.textContent = upperName;
+
+      const meritBrandEl = document.getElementById('merit-footer-brand');
+      if (meritBrandEl) meritBrandEl.textContent = `Generated via ${name} ULTIMATE CBA System`;
+
+      const footerNameEl = document.getElementById('footer-school-name');
+      if (footerNameEl) footerNameEl.textContent = name;
+    }
+
+    function getClassTeacherAutoRemark(level, fullName) {
+      const firstName = fullName.split(' ')[0] || 'The learner';
+      const upper = String(level || '').toUpperCase();
+      if (upper.startsWith('EE')) {
+        return `${firstName} demonstrates exceptional mastery across learning areas. Keep up the exemplary diligence!`;
+      }
+      if (upper.startsWith('ME')) {
+        return `${firstName} is meeting curriculum expectations well. Consistent effort will push performance even higher.`;
+      }
+      if (upper.startsWith('AE')) {
+        return `${firstName} is approaching expectations and benefits from extra guided revision and parental support.`;
+      }
+      if (upper.startsWith('BE')) {
+        return `${firstName} requires close remedial attention and structured mentorship to build foundational competencies.`;
+      }
+      if (upper === '-') {
+        return 'Assessment records pending completion.';
+      }
+      return `${firstName} has achieved level ${level}. Continue working steadily towards higher mastery.`;
+    }
+
+    function getHeadTeacherAutoRemark(level) {
+      const upper = String(level || '').toUpperCase();
+      if (upper.startsWith('EE')) {
+        return `Commendable achievement! ${appState.schoolName} celebrates your excellence.`;
+      }
+      if (upper.startsWith('ME')) {
+        return 'Good progress recorded. Keep working hard towards exceeding expectations next term.';
+      }
+      return 'Encourage consistent study habits and close collaboration between home and school.';
+    }
+
+    /**
+     * 11. CSV & FULL DATA BACKUP / RESTORE
+     */
+    function exportMeritCSV() {
+      const cfg = GRADE_CONFIG[appState.activeGrade];
+      const { meritOrder } = getComputedLearnersForCurrentGrade();
+      if (meritOrder.length === 0) {
+        showToast('No learner records to export.', 'error');
+        return;
+      }
+
+      const headers = [
+        'Position',
+        'Admission No',
+        'Learner Name',
+        'Gender',
+        ...cfg.subjects.flatMap((s) => [`${s.short} (%)`, `${s.short} Level`, `${s.short} Pts`]),
+        'Total Marks',
+        'Mean %',
+        'Total CBA Points',
+        'Mean CBA Points',
+        'Overall Level',
+      ];
+
+      const rows = meritOrder.map((l) => [
+        l.rank,
+        `"${l.admNo}"`,
+        `"${l.name}"`,
+        l.gender,
+        ...cfg.subjects.flatMap((s) => {
+          const det = l.subjectDetails[s.key];
+          return [det.score !== null ? det.score : '', det.level, det.points];
+        }),
+        l.totalMarks,
+        l.meanScore.toFixed(1),
+        l.totalPoints,
+        l.meanPoints.toFixed(2),
+        l.overallRubric.level,
+      ]);
+
+      const csvContent = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${getSafeFilePrefix()}_${cfg.name.replace(/\s+/g, '_')}_${appState.year}_${appState.term.replace(/\s+/g, '')}_MeritList.csv`;
+      link.click();
+      URL.revokeObjectURL(url);
+      showToast('Merit list exported as CSV!', 'success');
+    }
+
+    function exportAllBackup() {
+      const payload = {
+        school: appState.schoolName,
+        exportedAt: new Date().toISOString(),
+        rubric: appState.rubric,
+        records: appState.records,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${getSafeFilePrefix()}_CBA_Backup_${appState.year}.json`;
+      link.click();
+      URL.revokeObjectURL(url);
+      showToast('Full system backup downloaded!', 'success');
+    }
+
+    function importAllBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.records) {
+            appState.records = parsed.records;
+            if (typeof parsed.school === 'string' && parsed.school.trim()) {
+              appState.schoolName = parsed.school.trim();
+            }
+            if (Array.isArray(parsed.rubric) && parsed.rubric.length > 0) {
+              appState.rubric = parsed.rubric;
+            }
+            saveStateToStorage();
+            renderSchoolNameDisplays();
+            renderDynamicRubricDisplays();
+            updateSessionLabelsAndCounts();
+            if (appState.activeGrade) renderActiveGradeWorkspace();
+            showToast('School records restored successfully!', 'success');
+          } else {
+            showToast('Invalid backup file format.', 'error');
+          }
+        } catch (err) {
+          showToast('Could not read backup JSON file.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    /**
+     * 11B. EDITABLE CBA SCORING RUBRIC MODAL LOGIC
+     */
+    let rubricDraftBands = [];
+
+    function openRubricModal() {
+      rubricDraftBands = cloneRubric(getSortedRubricBands());
+      hideRubricValidationError();
+      renderRubricEditorTable();
+      document.getElementById('rubric-modal').classList.remove('hidden');
+    }
+
+    function closeRubricModal() {
+      document.getElementById('rubric-modal').classList.add('hidden');
+    }
+
+    function showRubricValidationError(msg) {
+      const banner = document.getElementById('rubric-validation-banner');
+      const msgEl = document.getElementById('rubric-validation-msg');
+      msgEl.innerHTML = msg;
+      banner.classList.remove('hidden');
+    }
+
+    function hideRubricValidationError() {
+      document.getElementById('rubric-validation-banner').classList.add('hidden');
+    }
+
+    function renderRubricEditorTable() {
+      const tbody = document.getElementById('rubric-editor-tbody');
+      const colorOptionsHtml = (selectedColor) =>
+        Object.keys(RUBRIC_COLOR_THEMES)
+          .map(
+            (cKey) =>
+              `<option value="${cKey}" ${cKey === selectedColor ? 'selected' : ''}>${RUBRIC_COLOR_THEMES[cKey].label}</option>`
+          )
+          .join('');
+
+      tbody.innerHTML = rubricDraftBands
+        .map((band, idx) => {
+          const theme = RUBRIC_COLOR_THEMES[band.color] || RUBRIC_COLOR_THEMES.blue;
+          return `
+            <tr class="bg-white hover:bg-slate-50">
+              <td class="py-2.5 px-3 text-center font-bold text-slate-400">${idx + 1}</td>
+              <td class="py-2.5 px-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-6 rounded-full shrink-0 ${theme.pillClass}"></span>
+                  <input type="text" value="${escapeHtml(band.level)}" maxlength="12"
+                    onchange="updateRubricDraftField(${idx}, 'level', this.value)"
+                    class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-extrabold uppercase focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                </div>
+              </td>
+              <td class="py-2.5 px-2 text-center">
+                <input type="number" min="0" max="100" step="1" value="${band.min}"
+                  onchange="updateRubricDraftField(${idx}, 'min', this.value)"
+                  class="w-20 text-center rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </td>
+              <td class="py-2.5 px-2 text-center">
+                <input type="number" min="0" max="100" step="1" value="${band.max}"
+                  onchange="updateRubricDraftField(${idx}, 'max', this.value)"
+                  class="w-20 text-center rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </td>
+              <td class="py-2.5 px-2 text-center">
+                <input type="number" min="0" max="100" step="0.5" value="${band.points}"
+                  onchange="updateRubricDraftField(${idx}, 'points', this.value)"
+                  class="w-20 text-center rounded-lg border border-blue-300 bg-blue-50/50 px-2 py-1.5 text-xs font-extrabold text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </td>
+              <td class="py-2.5 px-2">
+                <input type="text" value="${escapeHtml(band.descriptor)}"
+                  onchange="updateRubricDraftField(${idx}, 'descriptor', this.value)"
+                  placeholder="e.g. Exceeding Expectations 1"
+                  class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </td>
+              <td class="py-2.5 px-2">
+                <input type="text" value="${escapeHtml(band.remark || '')}"
+                  onchange="updateRubricDraftField(${idx}, 'remark', this.value)"
+                  placeholder="Report card subject remark..."
+                  class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </td>
+              <td class="py-2.5 px-2 text-center">
+                <select onchange="updateRubricDraftField(${idx}, 'color', this.value)"
+                  class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-bold bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  ${colorOptionsHtml(band.color)}
+                </select>
+              </td>
+              <td class="py-2.5 px-2 text-center">
+                <button type="button" onclick="removeRubricBandRow(${idx})"
+                  ${rubricDraftBands.length <= 2 ? 'disabled' : ''}
+                  class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 disabled:text-slate-300 disabled:hover:bg-transparent cursor-pointer"
+                  title="Delete Band">
+                  <i class="fa-solid fa-trash text-xs"></i>
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function updateRubricDraftField(index, field, rawVal) {
+      if (!rubricDraftBands[index]) return;
+      hideRubricValidationError();
+
+      if (field === 'min' || field === 'max') {
+        const clamped = Math.max(0, Math.min(100, Math.round(Number(rawVal) || 0)));
+        rubricDraftBands[index][field] = clamped;
+      } else if (field === 'points') {
+        const pts = Math.max(0, Number(rawVal) || 0);
+        rubricDraftBands[index].points = pts;
+      } else if (field === 'level') {
+        rubricDraftBands[index].level = String(rawVal || '').trim().toUpperCase();
+      } else {
+        rubricDraftBands[index][field] = String(rawVal || '').trim();
+      }
+
+      if (field === 'color') {
+        renderRubricEditorTable();
+      }
+    }
+
+    function addRubricBandRow() {
+      const lowestBand = rubricDraftBands[rubricDraftBands.length - 1];
+      const nextPts = lowestBand ? Math.max(0, Number(lowestBand.points) - 1) : 1;
+      rubricDraftBands.push({
+        level: `LVL${rubricDraftBands.length + 1}`,
+        min: 0,
+        max: 10,
+        points: nextPts,
+        descriptor: 'Custom Performance Level',
+        remark: 'Performance evaluated under custom rubric.',
+        color: 'sky',
+      });
+      renderRubricEditorTable();
+    }
+
+    function removeRubricBandRow(index) {
+      if (rubricDraftBands.length <= 2) {
+        showRubricValidationError('At least 2 grading levels are required in the rubric.');
+        return;
+      }
+      rubricDraftBands.splice(index, 1);
+      hideRubricValidationError();
+      renderRubricEditorTable();
+    }
+
+    function autoAlignRubricBounds() {
+      if (rubricDraftBands.length === 0) return;
+      // Sort descending by min score first
+      rubricDraftBands.sort((a, b) => Number(b.min) - Number(a.min) || Number(b.points) - Number(a.points));
+
+      rubricDraftBands[0].max = 100;
+      for (let i = 0; i < rubricDraftBands.length; i++) {
+        if (i === rubricDraftBands.length - 1) {
+          rubricDraftBands[i].min = 0;
+        }
+        if (Number(rubricDraftBands[i].min) > Number(rubricDraftBands[i].max)) {
+          rubricDraftBands[i].min = rubricDraftBands[i].max;
+        }
+        if (i + 1 < rubricDraftBands.length) {
+          const nextMax = Math.max(0, Number(rubricDraftBands[i].min) - 1);
+          rubricDraftBands[i + 1].max = nextMax;
+          if (Number(rubricDraftBands[i + 1].min) > nextMax) {
+            rubricDraftBands[i + 1].min = nextMax;
+          }
+        }
+      }
+      hideRubricValidationError();
+      renderRubricEditorTable();
+      showToast('Score boundaries aligned cleanly from 100% down to 0%.', 'info');
+    }
+
+    function resetRubricDraftToDefault() {
+      rubricDraftBands = cloneRubric(DEFAULT_CBA_RUBRIC);
+      hideRubricValidationError();
+      renderRubricEditorTable();
+      showToast('Reset preview to default KNEC/CBA (EE1=8 to BE2=1). Click Save to apply.', 'info');
+    }
+
+    function saveRubricChanges() {
+      if (rubricDraftBands.length < 2) {
+        showRubricValidationError('Please define at least 2 CBA grading levels.');
+        return;
+      }
+
+      const seenCodes = new Set();
+      for (let i = 0; i < rubricDraftBands.length; i++) {
+        const b = rubricDraftBands[i];
+        if (!b.level) {
+          showRubricValidationError(`Row #${i + 1} is missing a <strong>Level Code</strong> (e.g., EE1).`);
+          return;
+        }
+        if (seenCodes.has(b.level)) {
+          showRubricValidationError(`Duplicate Level Code <strong>"${escapeHtml(b.level)}"</strong> found. Each level code must be unique.`);
+          return;
+        }
+        seenCodes.add(b.level);
+
+        if (!b.descriptor) {
+          showRubricValidationError(`Row #${i + 1} (<strong>${escapeHtml(b.level)}</strong>) needs a Performance Descriptor.`);
+          return;
+        }
+        if (Number(b.min) > Number(b.max)) {
+          showRubricValidationError(`In <strong>${escapeHtml(b.level)}</strong>, Min Score (${b.min}%) cannot be greater than Max Score (${b.max}%).`);
+          return;
+        }
+      }
+
+      // Check for overlapping score ranges
+      const sortedCheck = [...rubricDraftBands].sort((a, b) => Number(b.min) - Number(a.min));
+      for (let i = 0; i < sortedCheck.length - 1; i++) {
+        const upper = sortedCheck[i];
+        const lower = sortedCheck[i + 1];
+        if (Number(lower.max) >= Number(upper.min)) {
+          showRubricValidationError(
+            `Score overlap detected between <strong>${escapeHtml(upper.level)} (${upper.min}–${upper.max}%)</strong> and <strong>${escapeHtml(lower.level)} (${lower.min}–${lower.max}%)</strong>. Click <em>"Auto-Fix Gaps/Overlaps"</em> or adjust the ranges.`
+          );
+          return;
+        }
+      }
+
+      appState.rubric = sortedCheck;
+      saveStateToStorage();
+      renderDynamicRubricDisplays();
+      if (appState.activeGrade) {
+        renderActiveGradeWorkspace();
+      }
+      closeRubricModal();
+      showToast('CBA Scoring Rubric saved & all learner points recalculated!', 'success');
+    }
+
+    /**
+     * 12. PRINT PAGE ORIENTATION CONTROLLER (PORTRAIT & LANDSCAPE)
+     */
+    function syncPrintOrientation(orientation) {
+      const mode = orientation === 'landscape' ? 'landscape' : 'portrait';
+      const meritSel = document.getElementById('merit-print-orientation');
+      const reportSel = document.getElementById('report-print-orientation');
+      if (meritSel) meritSel.value = mode;
+      if (reportSel) reportSel.value = mode;
+
+      document.body.classList.remove('print-portrait', 'print-landscape');
+      document.body.classList.add(mode === 'landscape' ? 'print-landscape' : 'print-portrait');
+
+      const styleEl = document.getElementById('dynamic-page-orientation-style');
+      if (styleEl) {
+        styleEl.textContent = `@media print { @page { size: A4 ${mode}; margin: 6mm; } }`;
+      }
+    }
+
+    function printWithOrientation(context) {
+      const sel =
+        context === 'merit'
+          ? document.getElementById('merit-print-orientation')
+          : document.getElementById('report-print-orientation');
+      const chosen = sel ? sel.value : context === 'merit' ? 'landscape' : 'portrait';
+      syncPrintOrientation(chosen);
+      window.print();
+    }
+
+    /**
+     * 13. HELPERS & TOAST NOTIFICATIONS
+     */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const palette =
+        type === 'success'
+          ? 'bg-emerald-900 text-white border-emerald-700'
+          : type === 'error'
+          ? 'bg-rose-900 text-white border-rose-700'
+          : 'bg-slate-900 text-white border-slate-700';
+
+      const icon =
+        type === 'success'
+          ? 'fa-circle-check text-emerald-400'
+          : type === 'error'
+          ? 'fa-circle-exclamation text-rose-400'
+          : 'fa-circle-info text-amber-400';
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-semibold transition-all duration-300 ${palette}`;
+      toast.innerHTML = `<i class="fa-solid ${icon} text-base shrink-0"></i><span>${escapeHtml(message)}</span>`;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // Boot application when DOM is ready
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
